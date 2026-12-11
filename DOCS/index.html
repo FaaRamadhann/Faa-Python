@@ -80,10 +80,13 @@
       <span class="header-spacer"></span>
 
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Bahasa / Language">
-          <a href="/" hreflang="id" lang="id" aria-current="page">ID</a>
-          <a href="/en" hreflang="en" lang="en">EN</a>
-        </div>
+        <a class="lang-toggle" href="/en" hreflang="en" lang="en" data-current="id" aria-label="Ganti bahasa ke English" title="Ganti ke English">
+          <span class="lang-track" aria-hidden="true">
+            <span class="lang-thumb"></span>
+            <span class="lang-opt lang-id">ID</span>
+            <span class="lang-opt lang-en">EN</span>
+          </span>
+        </a>
 
         <nav class="header-links" aria-label="Tautan utama">
           <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python" rel="noopener">GitHub</a>
@@ -462,13 +465,28 @@ pip list
 # Hapus paket
 pip uninstall requests</code></pre>
 
-        <h3>Memasang ke site-packages global</h3>
+        <h3>Kenapa tidak bisa ke site-packages global?</h3>
         <p>
-          Jika ingin menaruh paket di dalam modul, jalankan dari shell root dengan
-          <code>PIP_USER=0</code>. Perubahan akan hilang saat modul diperbarui.
+          Folder modul di <code>/system</code> di-mount read-only, sehingga
+          <code>PIP_USER=0</code> — bahkan dari shell root — tidak dapat menulis ke
+          <code>/system/lib64/lib/python3.15/site-packages</code>. pip akan kembali ke
+          user site atau gagal. Gunakan user site default atau opsi <code>--target</code>.
         </p>
-        <pre data-lang="sh"><code># Dari shell root
-PIP_USER=0 pip install &lt;paket&gt;</code></pre>
+
+        <h3>Console script &amp; PATH</h3>
+        <p>
+          Beberapa paket memasang perintah tambahan (misalnya <code>pygmentize</code>) ke
+          <code>/data/local/tmp/faapythn/user/bin</code>. Tambahkan folder itu ke
+          <code>PATH</code> agar perintah bisa dipanggil langsung.
+        </p>
+        <pre data-lang="sh"><code>export PATH="/data/local/tmp/faapythn/user/bin:$PATH"</code></pre>
+
+        <aside class="note warn">
+          <p><strong>Jalankan pip dari shell non-root.</strong> Jika memakai shell root,
+          paket tetap masuk ke user site tetapi dimiliki root, sehingga shell biasa bisa
+          gagal menghapus atau memperbaruinya. Perbaiki dengan:</p>
+          <pre data-lang="sh"><code>chown -R 2000:2000 /data/local/tmp/faapythn</code></pre>
+        </aside>
 
         <h3>Tanpa root, ke penyimpanan bersama</h3>
         <p>
@@ -484,8 +502,8 @@ PYTHONPATH=/sdcard/python-lib py -c "import requests; print(requests.__version__
             <thead><tr><th>Mode</th><th>Lokasi</th></tr></thead>
             <tbody>
               <tr><td>Default (non-root)</td><td><code>/data/local/tmp/faapythn/user/lib/python3.15/site-packages</code></td></tr>
-              <tr><td>Global modul (<code>PIP_USER=0</code>)</td><td><code>/system/lib64/lib/python3.15/site-packages</code></td></tr>
               <tr><td>Target kustom</td><td>Sesuai argumen <code>--target</code></td></tr>
+              <tr><td>Global modul</td><td>Tidak didukung — <code>/system</code> di-mount read-only</td></tr>
             </tbody>
           </table>
         </div>
@@ -693,7 +711,9 @@ pip --version</code></pre>
               <tr><td><code>python3: inaccessible or not found</code></td><td>Pastikan ZIP yang dipasang adalah <code>faapython-3.15.3-arm64-Magisk.zip</code> dan modul sudah di-reboot.</td></tr>
               <tr><td>Perintah <code>py</code>/<code>python</code> tidak ada</td><td>Cek modul aktif di aplikasi Magisk/KernelSU/APatch, lalu reboot ulang.</td></tr>
               <tr><td><code>pip: command not found</code></td><td>Jalankan <code>python3 -m ensurepip --default-pip</code>, lalu cek <code>pip --version</code>.</td></tr>
-              <tr><td><code>pip install</code> gagal karena permission</td><td>Pastikan memakai <code>pip</code> dari modul ini (bukan pip Termux) dan user site <code>/data/local/tmp/faapythn/user</code> dapat ditulis.</td></tr>
+              <tr><td><code>pip install</code> gagal karena permission</td><td>Pastikan memakai <code>pip</code> dari modul ini (bukan pip Termux) dan user site <code>/data/local/tmp/faapythn/user</code> dapat ditulis. Jalankan dari shell non-root.</td></tr>
+              <tr><td><code>NameResolutionError</code> / gagal resolve <code>pypi.org</code></td><td>DNS atau koneksi perangkat sedang bermasalah. pip otomatis mencoba ulang; ganti jaringan atau set DNS lalu ulangi. Ini bukan masalah modul.</td></tr>
+              <tr><td>Peringatan <code>script … is installed in … which is not on PATH</code></td><td>Tambahkan <code>export PATH="/data/local/tmp/faapythn/user/bin:$PATH"</code> ke shell.</td></tr>
               <tr><td><code>ImportError: libssl_python.so</code></td><td>Pastikan <code>/system/lib64/libssl_python.so</code> dan <code>libcrypto_python.so</code> ada; install ulang modul.</td></tr>
               <tr><td>Arsitektur tidak didukung</td><td>Modul hanya untuk arm64-v8a. Perangkat x86_64 perlu build ulang.</td></tr>
               <tr><td>Konflik dengan modul Python lain</td><td>Uninstall modul Python lain, reboot, lalu install ulang Faa Python3.</td></tr>

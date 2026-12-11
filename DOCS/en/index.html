@@ -82,10 +82,13 @@
       <span class="header-spacer"></span>
 
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Language / Bahasa">
-          <a href="/" hreflang="id" lang="id">ID</a>
-          <a href="/en" hreflang="en" lang="en" aria-current="page">EN</a>
-        </div>
+        <a class="lang-toggle" href="/" hreflang="id" lang="id" data-current="en" aria-label="Switch language to Indonesian" title="Switch to Indonesian">
+          <span class="lang-track" aria-hidden="true">
+            <span class="lang-thumb"></span>
+            <span class="lang-opt lang-id">ID</span>
+            <span class="lang-opt lang-en">EN</span>
+          </span>
+        </a>
 
         <nav class="header-links" aria-label="Primary links">
           <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python" rel="noopener">GitHub</a>
@@ -466,13 +469,28 @@ pip list
 # Remove a package
 pip uninstall requests</code></pre>
 
-        <h3>Installing into the global site-packages</h3>
+        <h3>Why can't I install into the global site-packages?</h3>
         <p>
-          To place packages inside the module, run from a root shell with
-          <code>PIP_USER=0</code>. Changes are lost when the module is updated.
+          The module's <code>/system</code> folder is mounted read-only, so
+          <code>PIP_USER=0</code> — even from a root shell — cannot write to
+          <code>/system/lib64/lib/python3.15/site-packages</code>. pip falls back to the
+          user site or fails. Use the default user site or the <code>--target</code> option.
         </p>
-        <pre data-lang="sh"><code># From a root shell
-PIP_USER=0 pip install &lt;package&gt;</code></pre>
+
+        <h3>Console scripts &amp; PATH</h3>
+        <p>
+          Some packages install extra commands (for example <code>pygmentize</code>) into
+          <code>/data/local/tmp/faapythn/user/bin</code>. Add that folder to
+          <code>PATH</code> so the commands can be called directly.
+        </p>
+        <pre data-lang="sh"><code>export PATH="/data/local/tmp/faapythn/user/bin:$PATH"</code></pre>
+
+        <aside class="note warn">
+          <p><strong>Run pip from a non-root shell.</strong> If you use a root shell, packages
+          still go to the user site but are owned by root, so a normal shell may be unable to
+          remove or upgrade them. Fix it with:</p>
+          <pre data-lang="sh"><code>chown -R 2000:2000 /data/local/tmp/faapythn</code></pre>
+        </aside>
 
         <h3>Without root, into shared storage</h3>
         <p>
@@ -488,8 +506,8 @@ PYTHONPATH=/sdcard/python-lib py -c "import requests; print(requests.__version__
             <thead><tr><th>Mode</th><th>Location</th></tr></thead>
             <tbody>
               <tr><td>Default (non-root)</td><td><code>/data/local/tmp/faapythn/user/lib/python3.15/site-packages</code></td></tr>
-              <tr><td>Global module (<code>PIP_USER=0</code>)</td><td><code>/system/lib64/lib/python3.15/site-packages</code></td></tr>
               <tr><td>Custom target</td><td>Whatever you pass to <code>--target</code></td></tr>
+              <tr><td>Global module</td><td>Not supported — <code>/system</code> is mounted read-only</td></tr>
             </tbody>
           </table>
         </div>
@@ -700,7 +718,9 @@ pip --version</code></pre>
               <tr><td><code>python3: inaccessible or not found</code></td><td>Make sure the installed ZIP is <code>faapython-3.15.3-arm64-Magisk.zip</code> and that the device has rebooted.</td></tr>
               <tr><td><code>py</code>/<code>python</code> commands are missing</td><td>Check that the module is enabled in Magisk/KernelSU/APatch, then reboot again.</td></tr>
               <tr><td><code>pip: command not found</code></td><td>Run <code>python3 -m ensurepip --default-pip</code>, then check <code>pip --version</code>.</td></tr>
-              <tr><td><code>pip install</code> fails with a permission error</td><td>Make sure you are using the module's <code>pip</code> (not Termux pip) and that <code>/data/local/tmp/faapythn/user</code> is writable.</td></tr>
+              <tr><td><code>pip install</code> fails with a permission error</td><td>Make sure you are using the module's <code>pip</code> (not Termux pip) and that <code>/data/local/tmp/faapythn/user</code> is writable. Run it from a non-root shell.</td></tr>
+              <tr><td><code>NameResolutionError</code> / cannot resolve <code>pypi.org</code></td><td>The device DNS or connection is failing. pip retries automatically; switch networks or set DNS and try again. This is not a module issue.</td></tr>
+              <tr><td><code>script … is installed in … which is not on PATH</code></td><td>Add <code>export PATH="/data/local/tmp/faapythn/user/bin:$PATH"</code> to your shell.</td></tr>
               <tr><td><code>ImportError: libssl_python.so</code></td><td>Check that <code>/system/lib64/libssl_python.so</code> and <code>libcrypto_python.so</code> exist; reinstall the module.</td></tr>
               <tr><td>Unsupported architecture</td><td>This module is arm64-v8a only. x86_64 devices need a rebuild.</td></tr>
               <tr><td>Conflict with another Python module</td><td>Uninstall the other Python module, reboot, then reinstall Faa Python3.</td></tr>

@@ -209,11 +209,24 @@ Secara default `pip` memakai `PIP_USER=1` dan `PYTHONUSERBASE` di
 `/data/local/tmp/faapythn/user`, sehingga shell non-root bisa memasang paket
 tanpa mengubah `/system`.
 
-Jika ingin memasang ke `site-packages` global (di dalam modul), jalankan dari
-shell root dengan `PIP_USER=0`:
+Folder `/system` di-mount read-only, sehingga `PIP_USER=0` — bahkan dari shell
+root — tidak dapat menulis ke `site-packages` modul. Gunakan user site default
+atau opsi `--target`.
+
+Console script dari paket (misalnya `pygmentize`) masuk ke
+`/data/local/tmp/faapythn/user/bin`. Tambahkan ke `PATH` agar bisa dipanggil
+langsung:
 
 ```sh
-PIP_USER=0 pip install <paket>
+export PATH="/data/local/tmp/faapythn/user/bin:$PATH"
+```
+
+Jalankan `pip` dari shell non-root. Jika memakai shell root, paket tetap masuk ke
+user site tetapi dimiliki root, sehingga shell biasa bisa gagal menghapus atau
+memperbaruinya. Perbaiki dengan:
+
+```sh
+chown -R 2000:2000 /data/local/tmp/faapythn
 ```
 
 Opsi lain yang tidak membutuhkan root:
@@ -380,7 +393,9 @@ Selain itu, pastikan:
 | `python3: inaccessible or not found` | Pastikan ZIP yang dipasang adalah `faapython-3.15.3-arm64-Magisk.zip` dan modul sudah di-reboot. |
 | Perintah `py`/`python` tidak ada | Cek modul aktif di aplikasi Magisk; reboot ulang. |
 | `pip: command not found` | Jalankan `python3 -m ensurepip --default-pip`, lalu cek `pip --version`. |
-| `pip install` gagal permission | Pastikan memakai `pip` (bukan `pip` versi Termux) dan user site `/data/local/tmp/faapythn/user` dapat ditulis. |
+| `pip install` gagal permission | Pastikan memakai `pip` (bukan `pip` versi Termux) dan user site `/data/local/tmp/faapythn/user` dapat ditulis. Jalankan dari shell non-root. |
+| `NameResolutionError` / gagal resolve `pypi.org` | DNS atau koneksi perangkat bermasalah. pip mencoba ulang otomatis; ganti jaringan atau set DNS lalu ulangi. Bukan masalah modul. |
+| Peringatan `script … is not on PATH` | Tambahkan `export PATH="/data/local/tmp/faapythn/user/bin:$PATH"`. |
 | `ImportError: libssl_python.so` | Pastikan `/system/lib64/libssl_python.so` dan `libcrypto_python.so` ada; install ulang modul. |
 | Arsitektur tidak didukung | Modul hanya untuk arm64-v8a. Perangkat x86_64 perlu build ulang. |
 | Konflik dengan modul Python lain | Uninstall modul Python lain, reboot, lalu install ulang Faa Python3. |

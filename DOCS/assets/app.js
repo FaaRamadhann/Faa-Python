@@ -66,7 +66,51 @@
     });
   }
 
-  /* ------------------------------------------------------------------ anchors */
+  /* ------------------------------------------------------------ language toggle */
+
+  var langToggle = document.querySelector(".lang-toggle");
+
+  if (langToggle) {
+    var currentLang = langToggle.getAttribute("data-current") || "id";
+
+    // On a localized 404 page, reflect the language of the requested path.
+    if (
+      currentLang === "id" &&
+      window.location.pathname.indexOf("/en") === 0 &&
+      langToggle.getAttribute("href") === "/en"
+    ) {
+      currentLang = "en";
+      langToggle.setAttribute("data-current", "en");
+      langToggle.setAttribute("href", "/");
+      langToggle.setAttribute("hreflang", "id");
+      langToggle.setAttribute("lang", "id");
+      langToggle.setAttribute("aria-label", "Switch language to Indonesian");
+      langToggle.setAttribute("title", "Switch to Indonesian");
+    }
+
+    langToggle.addEventListener("click", function (event) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      var target = langToggle.getAttribute("href");
+      langToggle.setAttribute("data-current", currentLang === "id" ? "en" : "id");
+
+      window.setTimeout(function () {
+        window.location.href = target;
+      }, reduceMotion ? 0 : 170);
+    });
+  }
+
+  /* ---------------------------------------------------------------- anchors */
 
   document.querySelectorAll(".prose section").forEach(function (section) {
     var title = section.querySelector("h2");
