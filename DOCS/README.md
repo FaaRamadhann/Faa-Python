@@ -9,7 +9,9 @@ build: HTML, CSS, dan JavaScript dikirim apa adanya ke Vercel.
 
 ```text
 DOCS/
-├── index.html          # Seluruh halaman dokumentasi
+├── index.html          # Dokumentasi Bahasa Indonesia
+├── en/
+│   └── index.html      # English documentation
 ├── 404.html            # Halaman error
 ├── favicon.svg
 ├── robots.txt
@@ -21,9 +23,15 @@ DOCS/
     └── app.js
 ```
 
-Semua bagian berada di satu halaman dengan anchor (`/#instalasi`,
-`/#pip`, dan seterusnya) agar navigasi, pencarian, dan scrollspy tetap
-konsisten tanpa duplikasi markup.
+Dokumentasi tersedia dalam dua bahasa:
+
+- **ID** — `https://faapython.vercel.app/`
+- **EN** — `https://faapython.vercel.app/en`
+
+Language switcher ada di header setiap halaman. Kedua halaman memakai aset dan
+struktur yang sama; satu halaman penuh per bahasa agar SEO dan `hreflang` bekerja
+dengan benar. Saat mengubah konten, perbarui kedua file (`index.html` dan
+`en/index.html`).
 
 ## Deploy ke Vercel
 

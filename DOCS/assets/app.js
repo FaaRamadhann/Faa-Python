@@ -14,13 +14,32 @@
   var toTop = document.getElementById("toTop");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var isEN = (document.documentElement.lang || "id").toLowerCase().indexOf("en") === 0;
+  var i18n = isEN
+    ? {
+        navOpen: "Open navigation",
+        navClose: "Close navigation",
+        anchor: "Link to section ",
+        copy: "Copy",
+        copied: "Copied",
+        failed: "Failed"
+      }
+    : {
+        navOpen: "Buka navigasi",
+        navClose: "Tutup navigasi",
+        anchor: "Tautan ke bagian ",
+        copy: "Salin",
+        copied: "Tersalin",
+        failed: "Gagal"
+      };
+
   /* ---------------------------------------------------------------- mobile nav */
 
   function setNav(open) {
     body.classList.toggle("nav-open", open);
     if (navToggle) {
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navToggle.setAttribute("aria-label", open ? "Tutup navigasi" : "Buka navigasi");
+      navToggle.setAttribute("aria-label", open ? i18n.navClose : i18n.navOpen);
     }
     if (backdrop) {
       backdrop.hidden = false;
@@ -55,7 +74,7 @@
     var link = document.createElement("a");
     link.className = "anchor";
     link.href = "#" + section.id;
-    link.setAttribute("aria-label", "Tautan ke bagian " + title.textContent.trim());
+    link.setAttribute("aria-label", i18n.anchor + title.textContent.trim());
     link.textContent = "#";
     title.appendChild(link);
   });
@@ -84,17 +103,17 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<rect x="9" y="9" width="11" height="11" rx="2"></rect>' +
-      '<path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>Salin</span>';
+      '<path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span>' + i18n.copy + '</span>';
 
     button.addEventListener("click", function () {
       var code = pre.querySelector("code");
       var text = code ? code.innerText : pre.innerText;
       var done = function () {
         button.classList.add("done");
-        button.querySelector("span").textContent = "Tersalin";
+        button.querySelector("span").textContent = i18n.copied;
         window.setTimeout(function () {
           button.classList.remove("done");
-          button.querySelector("span").textContent = "Salin";
+          button.querySelector("span").textContent = i18n.copy;
         }, 1600);
       };
 
@@ -116,7 +135,7 @@
           document.execCommand("copy");
           done();
         } catch (error) {
-          button.querySelector("span").textContent = "Gagal";
+          button.querySelector("span").textContent = i18n.failed;
         }
         document.body.removeChild(area);
       }

@@ -409,4 +409,4 @@ dijelaskan di [NOTICE](NOTICE).
 ---
 
 **Repository:** https://github.com/FaaRamadhann/Faa-Python
-**Dokumentasi:** https://faapython.vercel.app
+**Dokumentasi:** https://faapython.vercel.app (ID) · https://faapython.vercel.app/en (EN)
