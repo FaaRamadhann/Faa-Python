@@ -1,0 +1,68 @@
+Faa Python3
+===========
+
+Faa Python3 is a Magisk / KernelSU / APatch module that provides CPython
+3.15.3 for Android AArch64.
+
+Copyright (C) 2026 Faa Ramadhan
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>. The complete text is
+in the LICENSE file.
+
+Source code: https://github.com/FaaRamadhann/Faa-Python
+
+Inherited project and third-party components
+--------------------------------------------
+
+1. Magisk-Python (original project this module is derived from)
+   Copyright (C) 2026 Faa Ramadhan
+   License: MIT
+   Source: https://github.com/FaaRamadhann/Magisk-Python
+   The MIT license text is preserved in LICENSES/MIT-Magisk-Python.txt.
+   The original project remains an independent MIT-licensed work; this fork is
+   distributed under GPL-3.0 with the original MIT notice preserved.
+
+2. Py2Droid
+   Copyright (c) 2025 Mrakorez
+   License: MIT
+   Source: https://github.com/Mrakorez/py2droid
+   The MIT license text is preserved in LICENSES/MIT-Py2Droid.txt.
+
+3. CPython / Python standard library
+   Copyright (c) Python Software Foundation and contributors
+   License: PSF License Version 2
+   Source: https://github.com/python/cpython
+   The PSF license text is preserved in LICENSES/PSF-CPython-3.15.3.txt and in
+   system/lib64/lib/python3.15/LICENSE.txt.
+
+4. OpenSSL (libssl/libcrypto shared objects bundled with the official
+   python.org Android build)
+   Copyright (c) The OpenSSL Project Authors
+   License: Apache License 2.0
+   Source: https://www.openssl.org/
+   The Apache-2.0 license text is preserved in LICENSES/Apache-2.0.txt.
+
+5. SQLite (libsqlite3 shared object bundled with the official python.org
+   Android build)
+   SQLite is in the public domain.
+   Source: https://www.sqlite.org/
+
+6. pip
+   Copyright (c) pip developers
+   License: MIT
+   Source: https://github.com/pypa/pip
+   pip is installed at module install time from the wheel bundled by CPython's
+   ensurepip; the wheel contains its own license metadata.
+
+The MIT licenses above are compatible with GPL-3.0: they permit sublicensing
+and redistribution under GPL-3.0 provided their copyright and permission
+notices are retained. Those notices are retained in the LICENSES directory.

@@ -1,0 +1,23 @@
+# Normalisasi line ending ke LF agar script berjalan benar di Android.
+# Git akan selalu checkout sebagai LF meskipun di Windows (core.autocrlf).
+* text=auto eol=lf
+
+# File biner jangan pernah diubah line ending-nya.
+*.so binary
+*.so.* binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tar.gz binary
+*.tar.xz binary
+*.whl binary
+
+/META-INF/com/google/android/update-binary text eol=lf
+/customize.sh text eol=lf
+/zip.py text eol=lf
+/scripts/*.py text eol=lf
+/system/bin/* text eol=lf
+# Interpreter adalah ELF binary, jangan pernah dinormalisasi sebagai teks.
+/system/bin/python3.15 binary

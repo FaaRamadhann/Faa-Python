@@ -1,0 +1,27 @@
+# Faa Python3 - artefak build lokal
+.build/
+build/
+dist/
+
+# Arsip sumber / unduhan (diverifikasi oleh scripts/build.py)
+*.tar.gz
+*.tar.xz
+*.tgz
+*.whl
+# Wheel pip bawaan ensurepip harus ikut di dalam modul.
+!/system/lib64/lib/python3.15/ensurepip/_bundled/*.whl
+
+# Artefak ZIP modul (dibuat dengan: python zip.py)
+*.Magisk.zip
+*.zip
+
+# Cache / bytecode Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# File sementara
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

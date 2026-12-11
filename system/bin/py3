@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# Faa Python3 - py3 (alias python3)
+exec /system/bin/python3 "$@"

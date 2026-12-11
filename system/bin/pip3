@@ -1,0 +1,9 @@
+#!/system/bin/sh
+# Faa Python3 - pip3 (python3 -m pip)
+# Default PIP_USER=1 agar pemasangan paket tidak membutuhkan root.
+# Set PIP_USER=0 secara eksplisit jika ingin memasang ke site-packages sistem
+# (butuh root karena /system bersifat read-only).
+if [ -z "${PIP_USER+x}" ]; then
+    export PIP_USER=1
+fi
+exec /system/bin/python3 -m pip "$@"

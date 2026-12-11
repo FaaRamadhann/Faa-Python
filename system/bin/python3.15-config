@@ -1,0 +1,64 @@
+#!/system/bin/sh
+# Faa Python3 - python3.15-config
+# Nilai prefix mengikuti layout modul: PYTHONHOME=/system/lib64.
+
+prefix=/system/lib64
+exec_prefix=$prefix
+VERSION=3.15
+ABIFLAGS=
+LDVERSION=${VERSION}${ABIFLAGS}
+LIBDEST=$prefix/lib/python$VERSION
+LIBPL=$LIBDEST/config-3.15-aarch64-linux-android
+SO=.cpython-315-aarch64-linux-android.so
+BASECFLAGS="-fno-strict-overflow -Wsign-compare -Wunreachable-code"
+OPT="-DNDEBUG -g -O3 -Wall"
+LIBS="-L$prefix -lpython3.15 -ldl -llog -lm"
+
+usage() {
+    echo "Usage: $0 --prefix|--exec-prefix|--includes|--libs|--cflags|--ldflags|--extension-suffix|--help|--abiflags|--configdir|--embed" >&2
+    exit "${1:-1}"
+}
+
+if [ "$#" -eq 0 ]; then
+    usage 1
+fi
+
+for arg in "$@"; do
+    case "$arg" in
+        --help) usage 0 ;;
+    esac
+done
+
+for arg in "$@"; do
+    case "$arg" in
+        --prefix|--exec-prefix)
+            echo "$prefix"
+            ;;
+        --includes)
+            echo "-I$prefix/include/python$VERSION$ABIFLAGS"
+            ;;
+        --cflags)
+            echo "-I$prefix/include/python$VERSION$ABIFLAGS $BASECFLAGS -D__BIONIC_NO_PAGE_SIZE_MACRO $OPT"
+            ;;
+        --libs)
+            echo "$LIBS"
+            ;;
+        --ldflags)
+            echo "$LIBS"
+            ;;
+        --extension-suffix)
+            echo "$SO"
+            ;;
+        --abiflags)
+            echo "$ABIFLAGS"
+            ;;
+        --configdir)
+            echo "$LIBPL"
+            ;;
+        --embed)
+            ;;
+        *)
+            usage 1
+            ;;
+    esac
+done

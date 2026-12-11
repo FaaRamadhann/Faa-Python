@@ -1,0 +1,12 @@
+#!/system/bin/sh
+# Faa Python3 - python3 (interpreter)
+# Interpreter asli di-mount ke /system/bin/python3.15, lib & stdlib di /system/lib64.
+# lib-dynload (C-extension .so) harus ada di LD_LIBRARY_PATH agar bisa di-dlopen
+# oleh user non-root (selain /system/lib64 untuk libpython3.15.so).
+
+export PYTHONHOME=/system/lib64
+export LD_LIBRARY_PATH=/system/lib64/lib/python3.15/lib-dynload:/system/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export PYTHONUSERBASE=/data/local/tmp/faapythn/user
+export PIP_ROOT_USER_ACTION=ignore
+
+exec /system/bin/python3.15 "$@"
