@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faapython.vercel.app/sitemap.xml

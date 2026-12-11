@@ -11,6 +11,7 @@ di Android tanpa Termux dan tanpa `su` untuk menjalankan Python.
 [![KernelSU](https://img.shields.io/badge/KernelSU-Module-231816)](https://github.com/tiann/KernelSU)
 [![APatch](https://img.shields.io/badge/APatch-Module-32de84)](https://github.com/apatch/apatch)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
+[![Docs](https://img.shields.io/badge/Docs-faapython.vercel.app-63a8ff)](https://faapython.vercel.app)
 
 </div>
 
@@ -408,3 +409,4 @@ dijelaskan di [NOTICE](NOTICE).
 ---
 
 **Repository:** https://github.com/FaaRamadhann/Faa-Python
+**Dokumentasi:** https://faapython.vercel.app
