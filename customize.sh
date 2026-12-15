@@ -14,12 +14,32 @@ ui_print "      oleh Faa Ramadhan"
 ui_print "   =========================================="
 ui_print " "
 
+MODULE_ID=faapythn
 PYTHON="$MODPATH/system/bin/python3.15"
 PYHOME="$MODPATH/system/lib64"
 PYDYN="$PYHOME/lib/python3.15/lib-dynload"
 
 if [ ! -f "$PYTHON" ]; then
     abort "! Biner python3.15 tidak ditemukan di dalam paket modul."
+fi
+
+# Deteksi modul Python lain yang juga menaruh python/pip di /system/bin.
+# Keduanya tidak boleh aktif bersamaan karena akan saling menimpa wrapper.
+CONFLICTS=""
+for dir in /data/adb/modules/*; do
+    [ -d "$dir" ] || continue
+    mid=${dir##*/}
+    [ "$mid" = "$MODULE_ID" ] && continue
+    [ -e "$dir/remove" ] && continue
+    [ -e "$dir/disable" ] && continue
+    if [ -e "$dir/system/bin/python3" ] || [ -e "$dir/system/bin/python" ]; then
+        CONFLICTS="$CONFLICTS $mid"
+    fi
+done
+if [ -n "$CONFLICTS" ]; then
+    ui_print "! Modul Python lain terdeteksi:$CONFLICTS"
+    ui_print "! Uninstall modul tersebut, reboot, lalu install ulang modul ini."
+    abort "! Konflik perintah python/pip di /system/bin."
 fi
 
 # Izin dasar: direktori 0755 agar bisa ditelusuri, file 0644.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — deteksi konflik & jalur pre-release
+
+- Menambahkan deteksi modul Python lain di `customize.sh`: installer memindai
+  `/data/adb/modules/*` dan membatalkan pemasangan jika ada modul aktif yang
+  menyediakan `python`/`python3`. ZIP stabil 3.15.3 dibangun ulang.
+- Menambahkan jalur pre-release **Faa Pre Python3 3.16.0a2** di branch
+  `Faa-Pre-Python` dan folder `pre-faa-python/`, dengan module ID
+  **`faaprpythn`**.
+- Menambahkan dokumentasi `/pre` (ID) dan `/pre/en` (EN), plus navigasi versi di
+  dokumentasi stabil.
+
 ## 3.15.3 — 2026-12-11
 
 - Migrasi CPython dari 3.14.7 ke **3.15.3** (paket Android AArch64 resmi python.org).

@@ -21,12 +21,18 @@ di Android tanpa Termux dan tanpa `su` untuk menjalankan Python.
 > **Pilih salah satu versi — jangan pasang keduanya.**
 >
 > - **Python 3.14.7** → [Magisk-Python](https://github.com/FaaRamadhann/Magisk-Python)
-> - **Python 3.15.3** → [Faa-Python](https://github.com/FaaRamadhann/Faa-Python) — repo ini
+> - **Python 3.15.3 stabil** → [Faa-Python](https://github.com/FaaRamadhann/Faa-Python) — repo ini
+> - **Python 3.16.0a2 pre-release** → branch
+>   [`Faa-Pre-Python`](https://github.com/FaaRamadhann/Faa-Python/tree/Faa-Pre-Python),
+>   module ID `faaprpythn`, dokumentasi di
+>   [faapython.vercel.app/pre](https://faapython.vercel.app/pre)
 >
-> Kedua modul menyediakan perintah `python`, `py`, `python3`, dan `pip` di
+> Semua modul menyediakan perintah `python`, `py`, `python3`, dan `pip` di
 > `/system/bin`. Jika dipasang bersamaan, salah satu modul akan menimpa
 > perintah modul lainnya dan versi yang aktif bisa tidak sesuai harapan.
-> Uninstall modul lama terlebih dahulu, reboot, lalu pasang modul yang dipilih.
+> Installer Faa Python3 dan Faa Pre Python3 memindai modul Python lain dan
+> membatalkan pemasangan jika terjadi konflik. Uninstall modul lama terlebih
+> dahulu, reboot, lalu pasang modul yang dipilih.
 
 ---
 
@@ -60,6 +66,9 @@ CPython 3.15.3 menggunakan **Android NDK**, lalu menautkannya ke
   `bz2`, `lzma`, `zlib`, `hashlib`, `asyncio`, `venv`, dan lain-lain.
 - Header Python + OpenSSL disertakan, sehingga `python3-config` berfungsi.
 - Layout Magisk standar: file di `system/` di-mount ke `/system`.
+- **Deteksi konflik**: installer memindai `/data/adb/modules/*` dan berhenti jika
+  ada modul Python lain yang menyediakan `python`/`python3`, termasuk modul
+  pre-release `faaprpythn`.
 - Tidak ada ekstraksi tarball saat instalasi dan tidak ada `SKIPUNZIP`.
 - Skrip packing `zip.py` yang menghasilkan ZIP dengan permission Unix yang benar.
 - Build ulang terdokumentasi dan checksum SHA256 diverifikasi otomatis.
@@ -424,4 +433,5 @@ dijelaskan di [NOTICE](NOTICE).
 ---
 
 **Repository:** https://github.com/FaaRamadhann/Faa-Python
-**Dokumentasi:** https://faapython.vercel.app (ID) · https://faapython.vercel.app/en (EN)
+**Dokumentasi stabil:** https://faapython.vercel.app (ID) · https://faapython.vercel.app/en (EN)
+**Dokumentasi pre-release:** https://faapython.vercel.app/pre (ID) · https://faapython.vercel.app/pre/en (EN)

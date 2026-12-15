@@ -22,3 +22,4 @@
 /DOCS/** text eol=lf
 # Interpreter adalah ELF binary, jangan pernah dinormalisasi sebagai teks.
 /system/bin/python3.15 binary
+/pre-faa-python/system/bin/python3.16 binary

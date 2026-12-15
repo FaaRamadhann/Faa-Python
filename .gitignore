@@ -10,6 +10,7 @@ dist/
 *.whl
 # Wheel pip bawaan ensurepip harus ikut di dalam modul.
 !/system/lib64/lib/python3.15/ensurepip/_bundled/*.whl
+!/pre-faa-python/system/lib64/lib/python3.16/ensurepip/_bundled/*.whl
 
 # Artefak ZIP modul (dibuat dengan: python zip.py)
 *.Magisk.zip

@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# Faa Pre Python3 - pip (alias pip3)
+exec /system/bin/pip3 "$@"
