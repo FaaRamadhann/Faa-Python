@@ -72,20 +72,33 @@
 
   if (langToggle) {
     var currentLang = langToggle.getAttribute("data-current") || "id";
+    var path = window.location.pathname;
 
-    // On a localized 404 page, reflect the language of the requested path.
-    if (
-      currentLang === "id" &&
-      window.location.pathname.indexOf("/en") === 0 &&
-      langToggle.getAttribute("href") === "/en"
-    ) {
+    function showEnglish(target) {
       currentLang = "en";
       langToggle.setAttribute("data-current", "en");
-      langToggle.setAttribute("href", "/");
+      langToggle.setAttribute("href", target);
       langToggle.setAttribute("hreflang", "id");
       langToggle.setAttribute("lang", "id");
       langToggle.setAttribute("aria-label", "Switch language to Indonesian");
       langToggle.setAttribute("title", "Switch to Indonesian");
+    }
+
+    // On a localized 404 page, reflect the language of the requested path.
+    if (currentLang === "id" && path.indexOf("/pre/en") === 0) {
+      showEnglish("/pre");
+    } else if (
+      currentLang === "id" &&
+      path.indexOf("/pre") === 0 &&
+      langToggle.getAttribute("href") === "/en"
+    ) {
+      langToggle.setAttribute("href", "/pre/en");
+    } else if (
+      currentLang === "id" &&
+      path.indexOf("/en") === 0 &&
+      langToggle.getAttribute("href") === "/en"
+    ) {
+      showEnglish("/");
     }
 
     langToggle.addEventListener("click", function (event) {
