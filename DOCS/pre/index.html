@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faa Pre Python3 — Dokumentasi CPython 3.16.0a2 untuk Android</title>
+  <meta name="description" content="Dokumentasi pre-release Faa Pre Python3: modul Magisk, KernelSU, dan APatch dengan CPython 3.16.0a2 + pip untuk Android arm64-v8a.">
+  <meta name="author" content="Faa Ramadhan">
+  <meta name="theme-color" content="#050b1a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://faapython.vercel.app/pre">
+  <link rel="alternate" hreflang="id" href="https://faapython.vercel.app/pre">
+  <link rel="alternate" hreflang="en" href="https://faapython.vercel.app/pre/en">
+  <link rel="alternate" hreflang="x-default" href="https://faapython.vercel.app/pre">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Faa Pre Python3">
+  <meta property="og:title" content="Faa Pre Python3 — Dokumentasi pre-release">
+  <meta property="og:description" content="CPython 3.16.0a2 + pip di Android arm64-v8a. Jalur uji coba sebelum rilis stabil.">
+  <meta property="og:url" content="https://faapython.vercel.app/pre">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Faa Pre Python3 — Dokumentasi pre-release">
+  <meta name="twitter:description" content="CPython 3.16.0a2 + pip di Android arm64-v8a. Jalur uji coba sebelum rilis stabil.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Faa Pre Python3",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Android",
+    "softwareVersion": "3.16.0a2",
+    "description": "Pre-release modul Magisk, KernelSU, dan APatch dengan CPython 3.16.0a2 + pip untuk Android arm64-v8a.",
+    "url": "https://faapython.vercel.app/pre",
+    "downloadUrl": "https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip",
+    "codeRepository": "https://github.com/FaaRamadhann/Faa-Python",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "author": {
+      "@type": "Person",
+      "name": "Faa Ramadhan",
+      "url": "https://github.com/FaaRamadhann"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="sky" aria-hidden="true">
+    <span class="stars s1"></span>
+    <span class="stars s2"></span>
+    <span class="stars s3"></span>
+    <span class="moon"></span>
+    <span class="horizon"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="/pre" aria-label="Faa Pre Python3 — beranda dokumentasi pre-release">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7ee7ff"/>
+              <stop offset=".55" stop-color="#63a8ff"/>
+              <stop offset="1" stop-color="#a99bff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="url(#lg)" stroke-width="2" opacity=".55"/>
+          <path d="M24 7l3.2 7.4 8 .7-6.1 5.3 1.9 7.8L24 24l-7 4.2 1.9-7.8-6.1-5.3 8-.7L24 7z" fill="url(#lg)"/>
+          <circle cx="37.5" cy="12" r="2" fill="#7ee7ff"/>
+        </svg>
+        <span class="name">Faa Pre Python3<small>Dokumentasi pre-release</small></span>
+      </a>
+
+      <span class="header-spacer"></span>
+
+      <div class="header-tools">
+        <a class="lang-toggle" href="/pre/en" hreflang="en" lang="en" data-current="id" aria-label="Ganti bahasa ke English" title="Ganti ke English">
+          <span class="lang-track" aria-hidden="true">
+            <span class="lang-thumb"></span>
+            <span class="lang-opt lang-id">ID</span>
+            <span class="lang-opt lang-en">EN</span>
+          </span>
+        </a>
+
+        <nav class="header-links" aria-label="Tautan utama">
+          <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python" target="_blank" rel="noopener">GitHub</a>
+          <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="hide-sm" href="/">Stabil</a>
+          <a class="cta" href="https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Unduh
+          </a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi dokumentasi pre-release">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="Cari dokumentasi…" aria-label="Cari dokumentasi" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+
+      <nav id="toc">
+        <div class="nav-group">
+          <h2>Versi</h2>
+          <ul>
+            <li><a href="/">Stabil 3.15.3</a></li>
+            <li><a href="/pre">Pre-release 3.16.0a2</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Mulai</h2>
+          <ul>
+            <li><a href="#ringkasan">Ringkasan</a></li>
+            <li><a href="#persyaratan">Persyaratan</a></li>
+            <li><a href="#instalasi">Instalasi</a></li>
+            <li><a href="#penggunaan">Penggunaan</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Referensi</h2>
+          <ul>
+            <li><a href="#perintah">Perintah &amp; alias</a></li>
+            <li><a href="#pip">Manajemen paket</a></li>
+            <li><a href="#lokasi-file">Lokasi file</a></li>
+            <li><a href="#deteksi">Deteksi konflik</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Lanjutan</h2>
+          <ul>
+            <li><a href="#build">Build dari source</a></li>
+            <li><a href="#verifikasi">Verifikasi</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#lisensi">Lisensi &amp; kredit</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p class="nav-empty" id="navEmpty">Tidak ada bagian yang cocok.</p>
+
+      <div class="side-note">
+        <strong>Pre-release 3.16.0a2</strong>
+        arm64-v8a · API 24+ · pip 26.3
+      </div>
+    </aside>
+
+    <main class="content prose" id="konten">
+      <section class="hero" aria-labelledby="judul-utama">
+        <span class="eyebrow"><span class="dot"></span> CPython 3.16.0a2 · pre-release · arm64-v8a</span>
+        <h1 id="judul-utama">Python 3.16.0a2 di Android, jalur uji coba.</h1>
+        <p class="sub">
+          Modul <strong>Magisk</strong>, <strong>KernelSU</strong>, dan <strong>APatch</strong> untuk
+          mencoba CPython <strong>3.16.0a2</strong> lebih awal. Interpreter, standard library,
+          dan pip dipasang ke <code>/system</code>, lalu dijalankan lewat
+          <code>py</code>, <code>py3</code>, <code>python</code>, atau <code>python3</code>.
+        </p>
+
+        <ul class="chips" aria-label="Ringkasan kompatibilitas">
+          <li>arm64-v8a</li>
+          <li>Android 8.0+</li>
+          <li>Magisk / KernelSU / APatch</li>
+          <li>Alpha pre-release</li>
+          <li>GPL-3.0</li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Unduh ZIP pre-release
+          </a>
+          <a class="btn btn-ghost" href="#instalasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            Panduan instalasi
+          </a>
+        </div>
+
+        <div class="terminal" aria-label="Contoh sesi terminal">
+          <div class="tbar"><i></i><i></i><i></i><span>adb shell</span></div>
+          <div class="tbody">
+            <div class="cmd">py --version</div>
+            <div class="out">Python 3.16.0a2</div>
+            <div class="cmd">py -c "import ssl, sqlite3, ctypes; print('siap')"</div>
+            <div class="out ok">siap</div>
+            <div class="cmd">pip install requests</div>
+            <div class="out">Successfully installed requests …</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stat-grid" aria-label="Ringkasan modul pre-release">
+        <div class="stat"><span class="v">3.16.0a2</span><span class="k">CPython alpha</span></div>
+        <div class="stat"><span class="v">arm64</span><span class="k">Arsitektur</span></div>
+        <div class="stat"><span class="v">faaprpythn</span><span class="k">Module ID</span></div>
+        <div class="stat"><span class="v">Pre-release</span><span class="k">bukan produksi</span></div>
+      </div>
+
+      <section id="ringkasan">
+        <h2>Ringkasan</h2>
+        <aside class="note danger">
+          <p><strong>Ini build alpha.</strong> CPython 3.16.0a2 masih dalam tahap
+          pengembangan. ABI extension, standard library, dan perilaku interpreter dapat
+          berubah sebelum 3.16.0 final. Jangan gunakan sebagai runtime produksi.</p>
+        </aside>
+        <p class="lead">
+          Faa Pre Python3 adalah jalur <strong>pre-release</strong> terpisah dari modul
+          stabil Faa Python3 3.15.3. Modul ini berada di branch
+          <code>Faa-Pre-Python</code> dan folder <code>pre-faa-python/</code>, dengan
+          module ID sendiri: <code>faaprpythn</code>.
+        </p>
+        <p>
+          Biner inti berasal dari paket Android resmi <strong>python.org</strong>:
+        </p>
+        <pre data-lang="text"><code>https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-aarch64-linux-android.tar.gz</code></pre>
+        <p>
+          Paket tersebut berbentuk <em>embeddable prefix</em> — berisi
+          <code>libpython3.16.so</code>, standard library, dan header, tetapi
+          <strong>tidak menyertakan executable CLI</strong>. Karena itu modul ini membangun
+          launcher <code>python3.16</code> dari <code>Programs/python.c</code> milik CPython
+          3.16.0a2 dengan Android NDK, lalu menautkannya ke shared library resmi.
+          Detailnya ada di <a href="#build">Build dari source</a>.
+        </p>
+
+        <aside class="note warn">
+          <p><strong>Jangan pasang bersama modul stabil.</strong> Faa Python3 3.15.3
+          (<code>faapythn</code>) dan Faa Pre Python3 (<code>faaprpythn</code>) menyediakan
+          nama perintah yang sama di <code>/system/bin</code>. Installer akan mendeteksi
+          konflik dan membatalkan pemasangan. Lihat <a href="#deteksi">Deteksi konflik</a>.</p>
+        </aside>
+
+        <h3>Yang tersedia</h3>
+        <ul class="feature-grid">
+          <li><span class="t">CPython 3.16.0a2</span><span class="d">Launcher ELF AArch64, PIE, page alignment 16 KB untuk Android 15+.</span></li>
+          <li><span class="t">Empat alias perintah</span><span class="d"><code>py</code>, <code>py3</code>, <code>python</code>, dan <code>python3</code> menjalankan interpreter yang sama.</span></li>
+          <li><span class="t">pip siap pakai</span><span class="d">Dipasang saat instalasi lewat <code>ensurepip</code> (pip 26.3).</span></li>
+          <li><span class="t">User site terpisah</span><span class="d"><code>/data/local/tmp/faaprpythn/user</code> agar tidak bercampur dengan modul stabil.</span></li>
+          <li><span class="t">Standard library lengkap</span><span class="d"><code>ssl</code>, <code>sqlite3</code>, <code>ctypes</code>, <code>bz2</code>, <code>lzma</code>, <code>zlib</code>, <code>zstd</code>, dan lainnya.</span></li>
+          <li><span class="t">Deteksi konflik</span><span class="d">Installer memindai modul Python lain dan berhenti sebelum wrapper saling menimpa.</span></li>
+          <li><span class="t">Header &amp; config</span><span class="d">Header Python, OpenSSL, dan SQLite disertakan sehingga <code>python3.16-config</code> berfungsi.</span></li>
+          <li><span class="t">Build transparan</span><span class="d">Checksum SHA256 artefak resmi diverifikasi otomatis oleh <code>scripts/build.py</code>.</span></li>
+        </ul>
+      </section>
+
+      <section id="persyaratan">
+        <h2>Persyaratan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Komponen</th><th>Kebutuhan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Android</td><td>8.0+ disarankan; minimum API 24 sesuai build resmi CPython</td></tr>
+              <tr><td>Arsitektur</td><td><strong>ARM64 / arm64-v8a</strong></td></tr>
+              <tr><td>Root manager</td><td>Magisk, KernelSU, atau APatch</td></tr>
+              <tr><td>Penyimpanan</td><td>± 60 MB untuk modul terpasang</td></tr>
+              <tr><td>Akses root</td><td>Diperlukan hanya untuk memasang modul, bukan untuk menjalankan Python</td></tr>
+              <tr><td>PC (opsional)</td><td>Python 3.10+ dan Android NDK r28c (atau NDK 27.3) untuk build ulang</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="note danger">
+          <p><strong>Hanya untuk arm64.</strong> Perangkat <code>x86_64</code> memerlukan build
+          ulang dengan paket Android x86_64 dan launcher yang sesuai.</p>
+        </aside>
+
+        <h3>Sebelum mulai</h3>
+        <ul>
+          <li>Uninstall modul Python lain, terutama Faa Python3 stabil 3.15.3, lalu reboot.</li>
+          <li>Pastikan bootloader/root manager sehat dan punya cadangan boot.</li>
+          <li>Siapkan koneksi internet jika akan memasang paket lewat pip.</li>
+          <li>Sadari bahwa ini build alpha: siapkan cara kembali ke modul stabil.</li>
+        </ul>
+      </section>
+
+      <section id="instalasi">
+        <h2>Instalasi</h2>
+        <p class="lead">
+          Instalasi berjalan sepenuhnya di aplikasi root manager. Tidak ada perintah
+          <code>su</code> yang perlu dijalankan dan tidak ada ekstraksi manual.
+        </p>
+
+        <div class="note warn">
+          <p><strong>Hanya satu modul Python.</strong> Uninstall Faa Python3 3.15.3
+          (atau modul Python lain) terlebih dahulu. Setelah reboot, baru pasang
+          <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code>.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="st">Uninstall modul Python lama</span>
+            <p>Buka daftar modul, pilih <strong>Remove</strong> pada modul Python yang aktif,
+            lalu reboot. Ini mencegah konflik wrapper di <code>/system/bin</code>.</p>
+          </li>
+          <li>
+            <span class="st">Unduh ZIP pre-release</span>
+            <p>Ambil <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code> dari halaman
+            <a href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>.
+            Jangan mengekstrak isinya.</p>
+            <pre data-lang="text"><code>faaprpythn-3.16.0a2-arm64-Magisk.zip
+SHA256: A46DFD519B5285DA3E04389C8DDC8782734F80BE85BBA865B663D1A63A27179B</code></pre>
+          </li>
+          <li>
+            <span class="st">Pasang dari penyimpanan</span>
+            <p>Buka <strong>Magisk</strong>, <strong>KernelSU</strong>, atau <strong>APatch</strong>,
+            masuk ke tab <strong>Modules</strong>, pilih <strong>Install from storage</strong>,
+            lalu pilih ZIP tersebut.</p>
+          </li>
+          <li>
+            <span class="st">Reboot perangkat</span>
+            <p>Setelah reboot, folder <code>system/</code> modul di-mount ke
+            <code>/system</code> dan perintah Python langsung tersedia.</p>
+          </li>
+        </ol>
+
+        <h3>Cek instalasi</h3>
+        <pre data-lang="sh"><code>py --version
+py3 --version
+python --version
+python3 --version
+pip --version</code></pre>
+
+        <p>
+          Semua perintah harus menampilkan <strong>Python 3.16.0a2</strong>. Jika
+          installer berhenti karena konflik, lihat <a href="#deteksi">Deteksi konflik</a>.
+        </p>
+
+        <aside class="note tip">
+          <p><strong>Kembali ke stabil:</strong> uninstall modul ini, reboot, lalu pasang
+          Faa Python3 3.15.3 dari <a href="/">dokumentasi stabil</a>. Paket pip di user site
+          pre-release tetap ada sampai dihapus manual.</p>
+        </aside>
+      </section>
+
+      <section id="penggunaan">
+        <h2>Penggunaan</h2>
+        <p>
+          Tidak perlu root. Jalankan langsung dari shell Android, Termux, ADB shell, atau script.
+        </p>
+
+        <h3>Perintah dasar</h3>
+        <pre data-lang="sh"><code># Cek versi
+py --version
+
+# One-liner
+py -c "print('Halo dari Faa Pre Python3')"
+
+# Jalankan script
+py script.py
+
+# Mode interaktif (REPL)
+python3</code></pre>
+
+        <h3>Contoh script</h3>
+        <pre data-lang="python"><code># halo.py
+import sys
+import ssl
+import sqlite3
+import ctypes
+import bz2
+import lzma
+import zlib
+
+print("Python:", sys.version)
+print("Platform:", sys.platform)
+print("Core modules OK")</code></pre>
+        <pre data-lang="sh"><code>py halo.py</code></pre>
+
+        <h3>Menjalankan sebagai executable</h3>
+        <p>
+          Di Android, gunakan path <code>/system/bin/env</code> untuk shebang. Pastikan file
+          diberi izin eksekusi.
+        </p>
+        <pre data-lang="python"><code>#!/system/bin/env python3
+print("Hello from Android")</code></pre>
+        <pre data-lang="sh"><code>chmod +x hello.py
+./hello.py</code></pre>
+
+        <h3>Dari ADB</h3>
+        <pre data-lang="sh"><code>adb shell py -c "import platform; print(platform.machine())"
+# aarch64</code></pre>
+      </section>
+
+      <section id="perintah">
+        <h2>Perintah &amp; alias</h2>
+        <p>
+          Semua alias menjalankan interpreter CPython 3.16.0a2 yang sama.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Perintah</th><th>Fungsi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>py</code></td><td>Alias pendek ke <code>python3</code>.</td></tr>
+              <tr><td><code>py3</code></td><td>Alias pendek ke <code>python3</code>.</td></tr>
+              <tr><td><code>python</code></td><td>Alias ke <code>python3</code>.</td></tr>
+              <tr><td><code>python3</code></td><td>Wrapper utama: menyetel <code>PYTHONHOME</code>, <code>LD_LIBRARY_PATH</code>, dan user site, lalu mengeksekusi <code>python3.16</code>.</td></tr>
+              <tr><td><code>python3.16</code></td><td>Binary interpreter asli tanpa wrapper.</td></tr>
+              <tr><td><code>pip</code>, <code>pip3</code></td><td>Memasang paket ke user site secara default, tanpa root.</td></tr>
+              <tr><td><code>pydoc3</code>, <code>pydoc3.16</code></td><td>Menampilkan dokumentasi modul Python.</td></tr>
+              <tr><td><code>python3-config</code>, <code>python3.16-config</code></td><td>Informasi compile/link untuk membangun extension.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Environment wrapper</h3>
+        <pre data-lang="sh"><code>PYTHONHOME=/system/lib64
+LD_LIBRARY_PATH=/system/lib64/lib/python3.16/lib-dynload:/system/lib64
+PYTHONUSERBASE=/data/local/tmp/faaprpythn/user
+exec /system/bin/python3.16 "$@"</code></pre>
+
+        <aside class="note">
+          <p>Jika memanggil <code>python3.16</code> langsung, setel environment di atas
+          secara manual. Untuk penggunaan normal, pakai <code>python3</code>,
+          <code>py</code>, atau <code>py3</code>.</p>
+        </aside>
+      </section>
+
+      <section id="pip">
+        <h2>Manajemen paket</h2>
+        <p>
+          pip dipasang otomatis saat instalasi melalui <code>ensurepip</code>
+          (pip 26.3, wheel resmi CPython). Default <code>PIP_USER=1</code> dan
+          <code>PYTHONUSERBASE=/data/local/tmp/faaprpythn/user</code>, sehingga shell
+          non-root bisa memasang paket tanpa mengubah <code>/system</code>.
+        </p>
+
+        <pre data-lang="sh"><code># Versi pip
+pip --version
+
+# Pasang paket (tanpa root, otomatis ke user site)
+pip install requests
+
+# Lihat paket
+pip list
+
+# Hapus paket
+pip uninstall requests</code></pre>
+
+        <h3>Kenapa tidak bisa ke site-packages global?</h3>
+        <p>
+          Folder modul di <code>/system</code> di-mount read-only, sehingga
+          <code>PIP_USER=0</code> — bahkan dari shell root — tidak dapat menulis ke
+          <code>/system/lib64/lib/python3.16/site-packages</code>. Gunakan user site
+          default atau opsi <code>--target</code>.
+        </p>
+
+        <h3>Console script &amp; PATH</h3>
+        <p>
+          Beberapa paket memasang perintah tambahan ke
+          <code>/data/local/tmp/faaprpythn/user/bin</code>. Tambahkan folder itu ke
+          <code>PATH</code>:
+        </p>
+        <pre data-lang="sh"><code>export PATH="/data/local/tmp/faaprpythn/user/bin:$PATH"</code></pre>
+
+        <aside class="note warn">
+          <p><strong>Jalankan pip dari shell non-root.</strong> Jika memakai shell root,
+          paket tetap masuk ke user site tetapi dimiliki root, sehingga shell biasa bisa
+          gagal menghapus atau memperbaruinya. Perbaiki dengan:</p>
+          <pre data-lang="sh"><code>chown -R 2000:2000 /data/local/tmp/faaprpythn</code></pre>
+        </aside>
+
+        <h3>Tanpa root, ke penyimpanan bersama</h3>
+        <pre data-lang="sh"><code>pip install --target /sdcard/python-lib requests
+PYTHONPATH=/sdcard/python-lib py -c "import requests; print(requests.__version__)"</code></pre>
+
+        <h3>Lokasi paket</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Lokasi</th></tr></thead>
+            <tbody>
+              <tr><td>Default (non-root)</td><td><code>/data/local/tmp/faaprpythn/user/lib/python3.16/site-packages</code></td></tr>
+              <tr><td>Target kustom</td><td>Sesuai argumen <code>--target</code></td></tr>
+              <tr><td>Global modul</td><td>Tidak didukung — <code>/system</code> di-mount read-only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="lokasi-file">
+        <h2>Lokasi file</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Path</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td><code>/system/bin/python3.16</code></td><td>Binary interpreter CPython 3.16.0a2 (AArch64, PIE)</td></tr>
+              <tr><td><code>/system/bin/python3</code></td><td>Wrapper yang menyetel <code>PYTHONHOME</code> + <code>LD_LIBRARY_PATH</code></td></tr>
+              <tr><td><code>/system/bin/{python,py,py3}</code></td><td>Alias ke <code>python3</code></td></tr>
+              <tr><td><code>/system/bin/{pip,pip3}</code></td><td>pip; default memasang ke user site tanpa root</td></tr>
+              <tr><td><code>/system/bin/pydoc3</code>, <code>pydoc3.16</code></td><td>Dokumentasi Python</td></tr>
+              <tr><td><code>/system/bin/python3-config</code>, <code>python3.16-config</code></td><td>Info compile/link</td></tr>
+              <tr><td><code>/system/lib64/libpython3.16.so</code></td><td>Shared library CPython</td></tr>
+              <tr><td><code>/system/lib64/lib/python3.16/</code></td><td>Standard library</td></tr>
+              <tr><td><code>/system/lib64/lib/python3.16/lib-dynload/</code></td><td>Extension module (<code>.so</code>)</td></tr>
+              <tr><td><code>/system/lib64/include/python3.16/</code></td><td>Header Python</td></tr>
+              <tr><td><code>/data/local/tmp/faaprpythn/user/</code></td><td>User site untuk paket pip non-root</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Struktur repository pre-release</h3>
+        <pre data-lang="text"><code>Faa-Python/
+├── pre-faa-python/             # Modul pre-release 3.16.0a2
+│   ├── module.prop             # id=faaprpythn, versi 3.16.0a2
+│   ├── customize.sh            # Izin, deteksi konflik, ensurepip, user site
+│   ├── META-INF/               # Installer Magisk
+│   ├── system/
+│   │   ├── bin/
+│   │   │   ├── python3.16      # Interpreter CPython 3.16.0a2 (ELF AArch64)
+│   │   │   ├── python3         # Wrapper environment
+│   │   │   ├── python / py / py3
+│   │   │   ├── pip / pip3
+│   │   │   ├── pydoc3 / pydoc3.16
+│   │   │   └── python3-config / python3.16-config
+│   │   └── lib64/
+│   │       ├── libpython3.16.so
+│   │       ├── libpython3.so
+│   │       ├── libssl_python.so
+│   │       ├── libcrypto_python.so
+│   │       ├── libsqlite3_python.so
+│   │       ├── include/
+│   │       └── lib/python3.16/
+│   ├── scripts/
+│   │   ├── build.py
+│   │   └── verify.py
+│   ├── zip.py
+│   ├── LICENSE
+│   ├── NOTICE
+│   └── LICENSES/
+├── DOCS/                       # Dokumentasi stabil + /pre
+└── ...                         # Modul stabil 3.15.3 di root</code></pre>
+
+        <aside class="note">
+          <p>Library OpenSSL dan SQLite memakai nama <code>libssl_python.so</code>,
+          <code>libcrypto_python.so</code>, dan <code>libsqlite3_python.so</code> agar tidak
+          menimpa library sistem Android.</p>
+        </aside>
+      </section>
+
+      <section id="deteksi">
+        <h2>Deteksi konflik</h2>
+        <p>
+          Modul stabil dan pre-release sama-sama menyediakan <code>python</code>,
+          <code>python3</code>, dan <code>pip</code> di <code>/system/bin</code>. Jika
+          keduanya aktif, salah satu wrapper akan menimpa yang lain dan versi yang
+          dijalankan bisa tidak sesuai harapan.
+        </p>
+
+        <h3>Cara kerja installer</h3>
+        <p>
+          Sebelum menyalin file, <code>customize.sh</code> memindai setiap modul di
+          <code>/data/adb/modules/</code>. Modul dianggap konflik jika memiliki salah satu
+          dari path berikut:
+        </p>
+        <pre data-lang="text"><code>/data/adb/modules/&lt;id&gt;/system/bin/python3
+/data/adb/modules/&lt;id&gt;/system/bin/python</code></pre>
+        <p>
+          Modul dengan flag <code>disable</code> atau <code>remove</code> dilewati. Jika ada
+          konflik, instalasi dibatalkan dan pesan menyebutkan ID modul yang perlu
+          di-uninstall.
+        </p>
+
+        <h3>Deteksi versi</h3>
+        <p>
+          Installer juga memverifikasi interpreter dengan
+          <code>sys.version_info[:3] == (3, 16, 0)</code> dan menampilkan
+          <code>sys.version</code> lengkap. Jika binary tidak bisa dijalankan atau versinya
+          tidak sesuai, instalasi dibatalkan.
+        </p>
+
+        <h3>Cek manual</h3>
+        <pre data-lang="sh"><code># Modul Python yang aktif
+for d in /data/adb/modules/*; do
+  [ -e "$d/system/bin/python3" ] && echo "$(basename "$d")"
+done
+
+# Versi yang benar-benar dipanggil
+command -v python3
+python3 --version
+
+# Modul pre-release terpasang?
+ls -l /data/adb/modules/faaprpythn</code></pre>
+
+        <aside class="note tip">
+          <p><strong>Urutan aman:</strong> uninstall modul lama → reboot → pasang modul baru
+          → reboot. Jangan menumpuk dua modul Python meskipun salah satunya sedang
+          dinonaktifkan.</p>
+        </aside>
+      </section>
+
+      <section id="build">
+        <h2>Build dari source</h2>
+        <p class="lead">
+          Build pre-release berada di repository private <code>Faa-Pre-Python</code>. Modul stabil
+          3.15.3 di branch <code>main</code> tidak diubah oleh proses ini.
+        </p>
+
+        <h3>Prasyarat</h3>
+        <ul>
+          <li>Python 3.10+ di PC (Windows, Linux, atau macOS).</li>
+          <li><strong>Android NDK r28c</strong> (atau NDK 27.3.13750724 yang dipakai build resmi CPython).</li>
+          <li>Koneksi internet untuk mengunduh artefak resmi python.org.</li>
+          <li>Ruang disk ± 5 GB untuk NDK dan ekstraksi.</li>
+        </ul>
+
+        <h3>Artefak resmi dan checksum</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Artefak</th><th>URL</th><th>SHA256</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Android AArch64</td>
+                <td><code>python-3.16.0a2-aarch64-linux-android.tar.gz</code></td>
+                <td><code>0fc42a613faf26d92de651dc8e963be10a65ff9c3ae81f64bab91a1069b90848</code></td>
+              </tr>
+              <tr>
+                <td>CPython source</td>
+                <td><code>Python-3.16.0a2.tar.xz</code></td>
+                <td><code>5fb6a0b8b7a70af2ee1386edcfb832e9636a5331b2bf0376a06cac33c43aa0d0</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <code>scripts/build.py</code> menolak melanjutkan jika checksum tidak cocok.
+        </p>
+
+        <h3>Langkah build</h3>
+        <pre data-lang="sh"><code>git clone https://github.com/FaaRamadhann/Faa-Pre-Python.git
+cd Faa-Pre-Python
+
+# Windows (PowerShell)
+python scripts/build.py --ndk D:\path\to\android-ndk-r28c --pack --verify
+
+# Linux / macOS
+python3 scripts/build.py --ndk /path/to/android-ndk-r28c --pack --verify</code></pre>
+
+        <p>Hasil build:</p>
+        <pre data-lang="text"><code>system/bin/python3.16
+system/lib64/...
+faaprpythn-3.16.0a2-arm64-Magisk.zip</code></pre>
+
+        <p>Build ulang dari awal, atau packing tanpa build:</p>
+        <pre data-lang="sh"><code># Hapus hasil staging lama lalu build ulang
+python scripts/build.py --force --ndk /path/to/android-ndk --pack --verify
+
+# Packing ulang tanpa build
+python zip.py</code></pre>
+
+        <h3>Kenapa ada launcher terpisah?</h3>
+        <p>
+          Paket Android resmi python.org menyediakan <code>libpython3.16.so</code> dan
+          standard library, tetapi tidak menyediakan executable <code>python3</code>.
+          Launcher dibuat dari file resmi <code>Programs/python.c</code> di dalam tarball
+          CPython 3.16.0a2:
+        </p>
+        <pre data-lang="c"><code>#include "Python.h"
+
+int
+main(int argc, char **argv)
+{
+    return Py_BytesMain(argc, argv);
+}</code></pre>
+        <p>
+          Kompilasi memakai NDK API 24, PIE, dan
+          <code>-Wl,-z,max-page-size=16384</code> agar kompatibel dengan perangkat
+          Android 15+ yang memakai page size 16 KB.
+        </p>
+      </section>
+
+      <section id="verifikasi">
+        <h2>Verifikasi</h2>
+        <p>
+          Ada dua lapis pemeriksaan: audit statis di PC dan uji runtime di perangkat.
+        </p>
+
+        <h3>Pemeriksaan statis</h3>
+        <pre data-lang="sh"><code>python scripts/verify.py</code></pre>
+        <p>
+          Skrip ini memeriksa metadata, kelengkapan file, checksum artefak resmi,
+          sintaks shell/Python, header ELF AArch64, isi dan permission ZIP, serta
+          keberadaan logika deteksi konflik.
+        </p>
+
+        <h3>Pemeriksaan runtime</h3>
+        <pre data-lang="sh"><code>py --version
+py -c "import sys; print(sys.version)"
+py -c "import sysconfig; print(sysconfig.get_platform())"
+py -c "import ssl, sqlite3, ctypes, bz2, lzma, zlib; print('Core modules OK')"
+pip --version</code></pre>
+
+        <p>Selain itu, pastikan:</p>
+        <ul>
+          <li><code>py</code>, <code>py3</code>, <code>python</code>, dan <code>python3</code> berjalan dari shell non-root.</li>
+          <li><code>pip install requests</code> berhasil tanpa root.</li>
+          <li><code>pip uninstall requests</code> berhasil.</li>
+          <li>Installer menolak pemasangan saat modul Python lain aktif.</li>
+          <li>Modul dapat di-uninstall dan setelah reboot perintah kembali ke kondisi semula.</li>
+        </ul>
+
+        <aside class="note warn">
+          <p>Pengujian runtime memerlukan perangkat atau emulator Android AArch64 yang
+          terhubung. Tanpa perangkat, hasil build hanya dapat diverifikasi secara statis:
+          struktur file, ELF, checksum, dan sintaks.</p>
+        </aside>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Masalah</th><th>Solusi</th></tr></thead>
+            <tbody>
+              <tr><td>Instalasi berhenti karena konflik</td><td>Uninstall modul Python yang disebut installer, reboot, lalu install ulang.</td></tr>
+              <tr><td><code>python3: inaccessible or not found</code></td><td>Pastikan ZIP pre-release yang dipasang adalah <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code> dan modul sudah di-reboot.</td></tr>
+              <tr><td>Perintah <code>py</code>/<code>python</code> tidak ada</td><td>Cek modul aktif di aplikasi Magisk/KernelSU/APatch, lalu reboot ulang.</td></tr>
+              <tr><td><code>pip: command not found</code></td><td>Jalankan <code>python3 -m ensurepip --default-pip</code>, lalu cek <code>pip --version</code>.</td></tr>
+              <tr><td><code>pip install</code> gagal permission</td><td>Pastikan memakai pip modul ini (bukan pip Termux) dan user site <code>/data/local/tmp/faaprpythn/user</code> dapat ditulis. Jalankan dari shell non-root.</td></tr>
+              <tr><td>Peringatan script tidak ada di <code>PATH</code></td><td>Tambahkan <code>export PATH="/data/local/tmp/faaprpythn/user/bin:$PATH"</code>.</td></tr>
+              <tr><td><code>ImportError: libssl_python.so</code></td><td>Pastikan <code>/system/lib64/libssl_python.so</code> dan <code>libcrypto_python.so</code> ada; install ulang modul.</td></tr>
+              <tr><td>Extension pihak ketiga gagal dimuat</td><td>3.16 masih alpha. Wheel binary untuk 3.16 mungkin belum tersedia; gunakan pure-Python atau build ulang extension.</td></tr>
+              <tr><td>Arsitektur tidak didukung</td><td>Modul hanya untuk arm64-v8a. Perangkat x86_64 perlu build ulang.</td></tr>
+              <tr><td>Perintah lama masih muncul setelah uninstall</td><td>Reboot perangkat agar mount modul dilepas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Diagnostik cepat</h3>
+        <pre data-lang="sh"><code># Di mana perintah berada?
+command -v python3
+command -v pip
+
+# Apakah binary bisa dieksekusi?
+/system/bin/python3.16 -V
+
+# Cek library yang dibutuhkan
+ls -l /system/lib64/libpython3.16.so
+ls -l /system/lib64/lib/python3.16/lib-dynload/
+
+# Cek modul terpasang
+ls -l /data/adb/modules/faaprpythn</code></pre>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+
+        <details class="faq">
+          <summary>Apakah pre-release ini bisa dipasang bersama versi stabil?</summary>
+          <div class="a"><p>Tidak. Keduanya menyediakan perintah yang sama di <code>/system/bin</code>. Installer akan mendeteksi konflik dan membatalkan pemasangan. Pilih salah satu.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Apakah 3.16.0a2 aman untuk produksi?</summary>
+          <div class="a"><p>Tidak. Ini build alpha. ABI dan standard library dapat berubah sebelum 3.16.0 final. Gunakan modul stabil 3.15.3 untuk kebutuhan sehari-hari.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Bagaimana cara kembali ke versi stabil?</summary>
+          <div class="a"><p>Uninstall Faa Pre Python3, reboot, lalu pasang Faa Python3 3.15.3. Paket pip di <code>/data/local/tmp/faaprpythn</code> tidak otomatis terhapus; bersihkan manual jika perlu.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Apakah perintahnya sama dengan versi stabil?</summary>
+          <div class="a"><p>Ya: <code>py</code>, <code>py3</code>, <code>python</code>, <code>python3</code>, <code>pip</code>, dan <code>pip3</code>. Bedanya interpreter yang dijalankan adalah <code>python3.16</code>.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Di mana paket pip disimpan?</summary>
+          <div class="a"><p>Di <code>/data/local/tmp/faaprpythn/user/lib/python3.16/site-packages</code>. Folder ini terpisah dari user site modul stabil.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Kenapa module ID-nya berbeda?</summary>
+          <div class="a"><p>ID <code>faaprpythn</code> membuat pre-release dikenali sebagai modul terpisah dari <code>faapythn</code>. Ini juga memungkinkan deteksi konflik dan uninstall yang tidakambigu.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Apakah modul mendukung Android 15 dan page size 16 KB?</summary>
+          <div class="a"><p>Ya. Launcher dikompilasi dengan <code>-Wl,-z,max-page-size=16384</code> dan API 24.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Apakah aman di-uninstall?</summary>
+          <div class="a"><p>Aman. Hapus modul dari aplikasi root manager lalu reboot. File di <code>/system</code> kembali seperti semula.</p></div>
+        </details>
+      </section>
+
+      <section id="lisensi">
+        <h2>Lisensi &amp; kredit</h2>
+        <p>
+          Proyek ini dilisensikan di bawah <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.
+          Teks lengkap tersedia di
+          <a href="https://github.com/FaaRamadhann/Faa-Pre-Python/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.
+        </p>
+        <p>
+          Proyek ini merupakan fork independen dari
+          <a href="https://github.com/FaaRamadhann/Magisk-Python" target="_blank" rel="noopener">Magisk-Python</a>
+          (MIT, © 2026 Faa Ramadhan). Notice MIT asli dipertahankan di
+          <code>LICENSES/MIT-Magisk-Python.txt</code>. Komponen pihak ketiga dan atribusinya
+          dijelaskan di <a href="https://github.com/FaaRamadhann/Faa-Pre-Python/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a>.
+        </p>
+
+        <h3>Kredit</h3>
+        <ul>
+          <li><a href="https://github.com/python/cpython" target="_blank" rel="noopener">CPython</a> — Python Software Foundation.</li>
+          <li><a href="https://www.python.org/downloads/android/" target="_blank" rel="noopener">python.org Android builds</a> — paket resmi AArch64.</li>
+          <li><a href="https://github.com/Mrakorez/py2droid" target="_blank" rel="noopener">Py2Droid</a> — proyek awal build Python Android (MIT).</li>
+          <li><a href="https://github.com/topjohnwu/Magisk" target="_blank" rel="noopener">Magisk</a>, <a href="https://github.com/tiann/KernelSU" target="_blank" rel="noopener">KernelSU</a>, <a href="https://github.com/apatch/apatch" target="_blank" rel="noopener">APatch</a>.</li>
+          <li><a href="https://www.openssl.org/" target="_blank" rel="noopener">OpenSSL</a> dan <a href="https://www.sqlite.org/" target="_blank" rel="noopener">SQLite</a>.</li>
+        </ul>
+
+        <div class="card-grid">
+          <a class="card" href="/">
+            <span class="t">Kembali ke stabil</span>
+            <span class="d">Dokumentasi Faa Python3 3.15.3 untuk penggunaan sehari-hari.</span>
+            <span class="arrow">Buka dokumentasi stabil →</span>
+          </a>
+          <a class="card" href="https://github.com/FaaRamadhann/Faa-Pre-Python" target="_blank" rel="noopener">
+            <span class="t">Branch pre-release</span>
+            <span class="d">Source code, build script, dan changelog 3.16.0a2.</span>
+            <span class="arrow">Buka branch →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Faa Ramadhan · Faa Pre Python3 3.16.0a2 · GPL-3.0</span>
+      <nav class="links" aria-label="Tautan footer">
+        <a href="/">Stabil 3.15.3</a>
+        <a href="/pre">Pre-release 3.16.0a2</a>
+        <a href="https://github.com/FaaRamadhann/Faa-Python" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
+
+  <script src="/assets/app.js?v=20261215" defer></script>
+</body>
+</html>

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faa Pre Python3 — CPython 3.16.0a2 for Android Documentation</title>
+  <meta name="description" content="Pre-release documentation for Faa Pre Python3: a Magisk, KernelSU, and APatch module with CPython 3.16.0a2 + pip for Android arm64-v8a.">
+  <meta name="author" content="Faa Ramadhan">
+  <meta name="theme-color" content="#050b1a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://faapython.vercel.app/pre/en">
+  <link rel="alternate" hreflang="id" href="https://faapython.vercel.app/pre">
+  <link rel="alternate" hreflang="en" href="https://faapython.vercel.app/pre/en">
+  <link rel="alternate" hreflang="x-default" href="https://faapython.vercel.app/pre">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Faa Pre Python3">
+  <meta property="og:title" content="Faa Pre Python3 — Pre-release documentation">
+  <meta property="og:description" content="CPython 3.16.0a2 + pip on Android arm64-v8a. A testing track before the stable release.">
+  <meta property="og:url" content="https://faapython.vercel.app/pre/en">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Faa Pre Python3 — Pre-release documentation">
+  <meta name="twitter:description" content="CPython 3.16.0a2 + pip on Android arm64-v8a. A testing track before the stable release.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Faa Pre Python3",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Android",
+    "softwareVersion": "3.16.0a2",
+    "description": "Pre-release Magisk, KernelSU, and APatch module with CPython 3.16.0a2 + pip for Android arm64-v8a.",
+    "url": "https://faapython.vercel.app/pre/en",
+    "downloadUrl": "https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip",
+    "codeRepository": "https://github.com/FaaRamadhann/Faa-Python",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "author": {
+      "@type": "Person",
+      "name": "Faa Ramadhan",
+      "url": "https://github.com/FaaRamadhann"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="sky" aria-hidden="true">
+    <span class="stars s1"></span>
+    <span class="stars s2"></span>
+    <span class="stars s3"></span>
+    <span class="moon"></span>
+    <span class="horizon"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="/pre/en" aria-label="Faa Pre Python3 — pre-release documentation home">
+        <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7ee7ff"/>
+              <stop offset=".55" stop-color="#63a8ff"/>
+              <stop offset="1" stop-color="#a99bff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="url(#lg)" stroke-width="2" opacity=".55"/>
+          <path d="M24 7l3.2 7.4 8 .7-6.1 5.3 1.9 7.8L24 24l-7 4.2 1.9-7.8-6.1-5.3 8-.7L24 7z" fill="url(#lg)"/>
+          <circle cx="37.5" cy="12" r="2" fill="#7ee7ff"/>
+        </svg>
+        <span class="name">Faa Pre Python3<small>Pre-release documentation</small></span>
+      </a>
+
+      <span class="header-spacer"></span>
+
+      <div class="header-tools">
+        <a class="lang-toggle" href="/pre" hreflang="id" lang="id" data-current="en" aria-label="Switch language to Indonesian" title="Switch to Indonesian">
+          <span class="lang-track" aria-hidden="true">
+            <span class="lang-thumb"></span>
+            <span class="lang-opt lang-id">ID</span>
+            <span class="lang-opt lang-en">EN</span>
+          </span>
+        </a>
+
+        <nav class="header-links" aria-label="Main links">
+          <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python" target="_blank" rel="noopener">GitHub</a>
+          <a class="hide-sm" href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="hide-sm" href="/en">Stable</a>
+          <a class="cta" href="https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Pre-release documentation navigation">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="Search documentation…" aria-label="Search documentation" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+
+      <nav id="toc">
+        <div class="nav-group">
+          <h2>Versions</h2>
+          <ul>
+            <li><a href="/en">Stable 3.15.3</a></li>
+            <li><a href="/pre/en">Pre-release 3.16.0a2</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Get started</h2>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#usage">Usage</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Reference</h2>
+          <ul>
+            <li><a href="#commands">Commands &amp; aliases</a></li>
+            <li><a href="#pip">Package management</a></li>
+            <li><a href="#files">File locations</a></li>
+            <li><a href="#detection">Conflict detection</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <h2>Advanced</h2>
+          <ul>
+            <li><a href="#build">Build from source</a></li>
+            <li><a href="#verify">Verification</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#license">License &amp; credits</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p class="nav-empty" id="navEmpty">No matching sections.</p>
+
+      <div class="side-note">
+        <strong>Pre-release 3.16.0a2</strong>
+        arm64-v8a · API 24+ · pip 26.3
+      </div>
+    </aside>
+
+    <main class="content prose" id="content">
+      <section class="hero" aria-labelledby="main-title">
+        <span class="eyebrow"><span class="dot"></span> CPython 3.16.0a2 · pre-release · arm64-v8a</span>
+        <h1 id="main-title">Python 3.16.0a2 on Android, on the testing track.</h1>
+        <p class="sub">
+          A <strong>Magisk</strong>, <strong>KernelSU</strong>, and <strong>APatch</strong> module
+          for trying CPython <strong>3.16.0a2</strong> early. The interpreter, standard library,
+          and pip are mounted into <code>/system</code>, then run through
+          <code>py</code>, <code>py3</code>, <code>python</code>, or <code>python3</code>.
+        </p>
+
+        <ul class="chips" aria-label="Compatibility summary">
+          <li>arm64-v8a</li>
+          <li>Android 8.0+</li>
+          <li>Magisk / KernelSU / APatch</li>
+          <li>Alpha pre-release</li>
+          <li>GPL-3.0</li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/FaaRamadhann/Faa-Python/releases/download/v3.16.0a2/faaprpythn-3.16.0a2-arm64-Magisk.zip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download pre-release ZIP
+          </a>
+          <a class="btn btn-ghost" href="#install">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            Installation guide
+          </a>
+        </div>
+
+        <div class="terminal" aria-label="Example terminal session">
+          <div class="tbar"><i></i><i></i><i></i><span>adb shell</span></div>
+          <div class="tbody">
+            <div class="cmd">py --version</div>
+            <div class="out">Python 3.16.0a2</div>
+            <div class="cmd">py -c "import ssl, sqlite3, ctypes; print('ready')"</div>
+            <div class="out ok">ready</div>
+            <div class="cmd">pip install requests</div>
+            <div class="out">Successfully installed requests …</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stat-grid" aria-label="Pre-release module summary">
+        <div class="stat"><span class="v">3.16.0a2</span><span class="k">CPython alpha</span></div>
+        <div class="stat"><span class="v">arm64</span><span class="k">Architecture</span></div>
+        <div class="stat"><span class="v">faaprpythn</span><span class="k">Module ID</span></div>
+        <div class="stat"><span class="v">Pre-release</span><span class="k">not production</span></div>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <aside class="note danger">
+          <p><strong>This is an alpha build.</strong> CPython 3.16.0a2 is still under
+          development. Extension ABI, the standard library, and interpreter behavior may
+          change before 3.16.0 final. Do not use it as a production runtime.</p>
+        </aside>
+        <p class="lead">
+          Faa Pre Python3 is the <strong>pre-release</strong> track, separate from the stable
+          Faa Python3 3.15.3 module. It is maintained in the private <code>Faa-Pre-Python</code> repository, with its own module ID:
+          <code>faaprpythn</code>.
+        </p>
+        <p>
+          The core binary comes from the official <strong>python.org</strong> Android package:
+        </p>
+        <pre data-lang="text"><code>https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-aarch64-linux-android.tar.gz</code></pre>
+        <p>
+          That package is an <em>embeddable prefix</em> — it contains
+          <code>libpython3.16.so</code>, the standard library, and headers, but
+          <strong>no CLI executable</strong>. This module therefore builds a
+          <code>python3.16</code> launcher from CPython 3.16.0a2's
+          <code>Programs/python.c</code> with the Android NDK, then links it to the
+          official shared library. See <a href="#build">Build from source</a>.
+        </p>
+
+        <aside class="note warn">
+          <p><strong>Do not install with the stable module.</strong> Faa Python3 3.15.3
+          (<code>faapythn</code>) and Faa Pre Python3 (<code>faaprpythn</code>) provide the
+          same command names in <code>/system/bin</code>. The installer detects the
+          conflict and aborts. See <a href="#detection">Conflict detection</a>.</p>
+        </aside>
+
+        <h3>What you get</h3>
+        <ul class="feature-grid">
+          <li><span class="t">CPython 3.16.0a2</span><span class="d">ELF AArch64 launcher, PIE, 16 KB page alignment for Android 15+.</span></li>
+          <li><span class="t">Four command aliases</span><span class="d"><code>py</code>, <code>py3</code>, <code>python</code>, and <code>python3</code> run the same interpreter.</span></li>
+          <li><span class="t">pip ready to use</span><span class="d">Installed during setup through <code>ensurepip</code> (pip 26.3).</span></li>
+          <li><span class="t">Separate user site</span><span class="d"><code>/data/local/tmp/faaprpythn/user</code> keeps packages apart from the stable module.</span></li>
+          <li><span class="t">Broad standard library</span><span class="d"><code>ssl</code>, <code>sqlite3</code>, <code>ctypes</code>, <code>bz2</code>, <code>lzma</code>, <code>zlib</code>, <code>zstd</code>, and more.</span></li>
+          <li><span class="t">Conflict detection</span><span class="d">The installer scans other Python modules and stops before wrappers overwrite each other.</span></li>
+          <li><span class="t">Headers &amp; config</span><span class="d">Python, OpenSSL, and SQLite headers are included, so <code>python3.16-config</code> works.</span></li>
+          <li><span class="t">Transparent build</span><span class="d">Official artifact SHA256 checksums are verified by <code>scripts/build.py</code>.</span></li>
+        </ul>
+      </section>
+
+      <section id="requirements">
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>Requirement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Android</td><td>8.0+ recommended; API 24 minimum, matching the official CPython build</td></tr>
+              <tr><td>Architecture</td><td><strong>ARM64 / arm64-v8a</strong></td></tr>
+              <tr><td>Root manager</td><td>Magisk, KernelSU, or APatch</td></tr>
+              <tr><td>Storage</td><td>About 60 MB for the installed module</td></tr>
+              <tr><td>Root access</td><td>Only needed to install the module, not to run Python</td></tr>
+              <tr><td>PC (optional)</td><td>Python 3.10+ and Android NDK r28c (or NDK 27.3) to rebuild</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="note danger">
+          <p><strong>arm64 only.</strong> <code>x86_64</code> devices need a rebuild with the
+          x86_64 Android package and a matching launcher.</p>
+        </aside>
+
+        <h3>Before you start</h3>
+        <ul>
+          <li>Uninstall other Python modules, especially stable Faa Python3 3.15.3, then reboot.</li>
+          <li>Make sure the bootloader/root manager is healthy and you have a boot backup.</li>
+          <li>Have an internet connection if you plan to install packages with pip.</li>
+          <li>Remember this is alpha: keep a path back to the stable module.</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <p class="lead">
+          Installation happens entirely in the root manager app. No <code>su</code> command
+          and no manual extraction are required.
+        </p>
+
+        <div class="note warn">
+          <p><strong>One Python module only.</strong> Uninstall Faa Python3 3.15.3 (or any
+          other Python module) first. After rebooting, install
+          <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code>.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="st">Uninstall the old Python module</span>
+            <p>Open the module list, choose <strong>Remove</strong> for the active Python
+            module, then reboot. This prevents wrapper conflicts in
+            <code>/system/bin</code>.</p>
+          </li>
+          <li>
+            <span class="st">Download the pre-release ZIP</span>
+            <p>Get <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code> from the
+            <a href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>
+            page. Do not extract it.</p>
+            <pre data-lang="text"><code>faaprpythn-3.16.0a2-arm64-Magisk.zip
+SHA256: A46DFD519B5285DA3E04389C8DDC8782734F80BE85BBA865B663D1A63A27179B</code></pre>
+          </li>
+          <li>
+            <span class="st">Install from storage</span>
+            <p>Open <strong>Magisk</strong>, <strong>KernelSU</strong>, or <strong>APatch</strong>,
+            go to <strong>Modules</strong>, choose <strong>Install from storage</strong>, then
+            pick the ZIP.</p>
+          </li>
+          <li>
+            <span class="st">Reboot</span>
+            <p>After rebooting, the module's <code>system/</code> tree is mounted into
+            <code>/system</code> and the Python commands become available.</p>
+          </li>
+        </ol>
+
+        <h3>Check the installation</h3>
+        <pre data-lang="sh"><code>py --version
+py3 --version
+python --version
+python3 --version
+pip --version</code></pre>
+
+        <p>
+          All commands must report <strong>Python 3.16.0a2</strong>. If the installer aborts
+          with a conflict, see <a href="#detection">Conflict detection</a>.
+        </p>
+
+        <aside class="note tip">
+          <p><strong>Going back to stable:</strong> uninstall this module, reboot, then install
+          Faa Python3 3.15.3 from the <a href="/en">stable documentation</a>. Pre-release pip
+          packages remain in the separate user site until you remove them.</p>
+        </aside>
+      </section>
+
+      <section id="usage">
+        <h2>Usage</h2>
+        <p>
+          No root required. Run Python directly from the Android shell, Termux, ADB shell, or scripts.
+        </p>
+
+        <h3>Basic commands</h3>
+        <pre data-lang="sh"><code># Check the version
+py --version
+
+# One-liner
+py -c "print('Hello from Faa Pre Python3')"
+
+# Run a script
+py script.py
+
+# Interactive REPL
+python3</code></pre>
+
+        <h3>Example script</h3>
+        <pre data-lang="python"><code># hello.py
+import sys
+import ssl
+import sqlite3
+import ctypes
+import bz2
+import lzma
+import zlib
+
+print("Python:", sys.version)
+print("Platform:", sys.platform)
+print("Core modules OK")</code></pre>
+        <pre data-lang="sh"><code>py hello.py</code></pre>
+
+        <h3>Run as an executable</h3>
+        <p>
+          On Android, use <code>/system/bin/env</code> in the shebang. Make the file executable.
+        </p>
+        <pre data-lang="python"><code>#!/system/bin/env python3
+print("Hello from Android")</code></pre>
+        <pre data-lang="sh"><code>chmod +x hello.py
+./hello.py</code></pre>
+
+        <h3>From ADB</h3>
+        <pre data-lang="sh"><code>adb shell py -c "import platform; print(platform.machine())"
+# aarch64</code></pre>
+      </section>
+
+      <section id="commands">
+        <h2>Commands &amp; aliases</h2>
+        <p>
+          Every alias runs the same CPython 3.16.0a2 interpreter.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>py</code></td><td>Short alias for <code>python3</code>.</td></tr>
+              <tr><td><code>py3</code></td><td>Short alias for <code>python3</code>.</td></tr>
+              <tr><td><code>python</code></td><td>Alias for <code>python3</code>.</td></tr>
+              <tr><td><code>python3</code></td><td>Main wrapper: sets <code>PYTHONHOME</code>, <code>LD_LIBRARY_PATH</code>, and the user site, then executes <code>python3.16</code>.</td></tr>
+              <tr><td><code>python3.16</code></td><td>Raw interpreter binary without the wrapper.</td></tr>
+              <tr><td><code>pip</code>, <code>pip3</code></td><td>Installs packages into the user site by default, without root.</td></tr>
+              <tr><td><code>pydoc3</code>, <code>pydoc3.16</code></td><td>Python module documentation.</td></tr>
+              <tr><td><code>python3-config</code>, <code>python3.16-config</code></td><td>Compile/link information for building extensions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Wrapper environment</h3>
+        <pre data-lang="sh"><code>PYTHONHOME=/system/lib64
+LD_LIBRARY_PATH=/system/lib64/lib/python3.16/lib-dynload:/system/lib64
+PYTHONUSERBASE=/data/local/tmp/faaprpythn/user
+exec /system/bin/python3.16 "$@"</code></pre>
+
+        <aside class="note">
+          <p>If you call <code>python3.16</code> directly, set the environment above manually.
+          For normal use, prefer <code>python3</code>, <code>py</code>, or <code>py3</code>.</p>
+        </aside>
+      </section>
+
+      <section id="pip">
+        <h2>Package management</h2>
+        <p>
+          pip is installed automatically during setup through <code>ensurepip</code>
+          (pip 26.3, the official CPython wheel). By default, <code>PIP_USER=1</code> and
+          <code>PYTHONUSERBASE=/data/local/tmp/faaprpythn/user</code>, so a non-root shell
+          can install packages without modifying <code>/system</code>.
+        </p>
+
+        <pre data-lang="sh"><code># pip version
+pip --version
+
+# Install a package (no root, user site by default)
+pip install requests
+
+# List packages
+pip list
+
+# Remove a package
+pip uninstall requests</code></pre>
+
+        <h3>Why not the global site-packages?</h3>
+        <p>
+          The module tree under <code>/system</code> is mounted read-only, so
+          <code>PIP_USER=0</code> — even from a root shell — cannot write to
+          <code>/system/lib64/lib/python3.16/site-packages</code>. Use the default user site
+          or the <code>--target</code> option.
+        </p>
+
+        <h3>Console scripts &amp; PATH</h3>
+        <p>
+          Some packages install extra commands into
+          <code>/data/local/tmp/faaprpythn/user/bin</code>. Add that directory to
+          <code>PATH</code>:
+        </p>
+        <pre data-lang="sh"><code>export PATH="/data/local/tmp/faaprpythn/user/bin:$PATH"</code></pre>
+
+        <aside class="note warn">
+          <p><strong>Run pip from a non-root shell.</strong> If you use a root shell, packages
+          still go to the user site but are owned by root, so a normal shell may fail to
+          remove or upgrade them. Fix ownership with:</p>
+          <pre data-lang="sh"><code>chown -R 2000:2000 /data/local/tmp/faaprpythn</code></pre>
+        </aside>
+
+        <h3>No root, shared storage</h3>
+        <pre data-lang="sh"><code>pip install --target /sdcard/python-lib requests
+PYTHONPATH=/sdcard/python-lib py -c "import requests; print(requests.__version__)"</code></pre>
+
+        <h3>Package locations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mode</th><th>Location</th></tr></thead>
+            <tbody>
+              <tr><td>Default (non-root)</td><td><code>/data/local/tmp/faaprpythn/user/lib/python3.16/site-packages</code></td></tr>
+              <tr><td>Custom target</td><td>Whatever you pass to <code>--target</code></td></tr>
+              <tr><td>Module global</td><td>Unsupported — <code>/system</code> is mounted read-only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="files">
+        <h2>File locations</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Path</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>/system/bin/python3.16</code></td><td>CPython 3.16.0a2 interpreter binary (AArch64, PIE)</td></tr>
+              <tr><td><code>/system/bin/python3</code></td><td>Wrapper that sets <code>PYTHONHOME</code> + <code>LD_LIBRARY_PATH</code></td></tr>
+              <tr><td><code>/system/bin/{python,py,py3}</code></td><td>Aliases for <code>python3</code></td></tr>
+              <tr><td><code>/system/bin/{pip,pip3}</code></td><td>pip; installs into the user site by default</td></tr>
+              <tr><td><code>/system/bin/pydoc3</code>, <code>pydoc3.16</code></td><td>Python documentation</td></tr>
+              <tr><td><code>/system/bin/python3-config</code>, <code>python3.16-config</code></td><td>Compile/link information</td></tr>
+              <tr><td><code>/system/lib64/libpython3.16.so</code></td><td>CPython shared library</td></tr>
+              <tr><td><code>/system/lib64/lib/python3.16/</code></td><td>Standard library</td></tr>
+              <tr><td><code>/system/lib64/lib/python3.16/lib-dynload/</code></td><td>Extension modules (<code>.so</code>)</td></tr>
+              <tr><td><code>/system/lib64/include/python3.16/</code></td><td>Python headers</td></tr>
+              <tr><td><code>/data/local/tmp/faaprpythn/user/</code></td><td>User site for non-root pip packages</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Pre-release repository structure</h3>
+        <pre data-lang="text"><code>Faa-Python/
+├── pre-faa-python/             # Pre-release 3.16.0a2 module
+│   ├── module.prop             # id=faaprpythn, version 3.16.0a2
+│   ├── customize.sh            # Permissions, conflict detection, ensurepip, user site
+│   ├── META-INF/               # Magisk installer
+│   ├── system/
+│   │   ├── bin/
+│   │   │   ├── python3.16      # CPython 3.16.0a2 interpreter (ELF AArch64)
+│   │   │   ├── python3         # Environment wrapper
+│   │   │   ├── python / py / py3
+│   │   │   ├── pip / pip3
+│   │   │   ├── pydoc3 / pydoc3.16
+│   │   │   └── python3-config / python3.16-config
+│   │   └── lib64/
+│   │       ├── libpython3.16.so
+│   │       ├── libpython3.so
+│   │       ├── libssl_python.so
+│   │       ├── libcrypto_python.so
+│   │       ├── libsqlite3_python.so
+│   │       ├── include/
+│   │       └── lib/python3.16/
+│   ├── scripts/
+│   │   ├── build.py
+│   │   └── verify.py
+│   ├── zip.py
+│   ├── LICENSE
+│   ├── NOTICE
+│   └── LICENSES/
+├── DOCS/                       # Stable docs + /pre
+└── ...                         # Stable 3.15.3 module at the root</code></pre>
+
+        <aside class="note">
+          <p>OpenSSL and SQLite libraries use the <code>libssl_python.so</code>,
+          <code>libcrypto_python.so</code>, and <code>libsqlite3_python.so</code> names so
+          they never shadow Android system libraries.</p>
+        </aside>
+      </section>
+
+      <section id="detection">
+        <h2>Conflict detection</h2>
+        <p>
+          The stable and pre-release modules both provide <code>python</code>,
+          <code>python3</code>, and <code>pip</code> in <code>/system/bin</code>. If both are
+          active, one wrapper overwrites the other and the version you get may not be the
+          one you expect.
+        </p>
+
+        <h3>How the installer works</h3>
+        <p>
+          Before copying files, <code>customize.sh</code> scans every module under
+          <code>/data/adb/modules/</code>. A module counts as a conflict if it contains either
+          of these paths:
+        </p>
+        <pre data-lang="text"><code>/data/adb/modules/&lt;id&gt;/system/bin/python3
+/data/adb/modules/&lt;id&gt;/system/bin/python</code></pre>
+        <p>
+          Modules with a <code>disable</code> or <code>remove</code> flag are skipped. On a
+          conflict, installation aborts and the message names the module ID you need to
+          uninstall.
+        </p>
+
+        <h3>Version detection</h3>
+        <p>
+          The installer also verifies the interpreter with
+          <code>sys.version_info[:3] == (3, 16, 0)</code> and prints the full
+          <code>sys.version</code>. If the binary cannot run or the version does not match,
+          installation aborts.
+        </p>
+
+        <h3>Manual check</h3>
+        <pre data-lang="sh"><code># Active Python modules
+for d in /data/adb/modules/*; do
+  [ -e "$d/system/bin/python3" ] && echo "$(basename "$d")"
+done
+
+# Which interpreter is actually used?
+command -v python3
+python3 --version
+
+# Is the pre-release installed?
+ls -l /data/adb/modules/faaprpythn</code></pre>
+
+        <aside class="note tip">
+          <p><strong>Safe order:</strong> uninstall the old module → reboot → install the new
+          module → reboot. Never stack two Python modules, even if one is disabled.</p>
+        </aside>
+      </section>
+
+      <section id="build">
+        <h2>Build from source</h2>
+        <p class="lead">
+          The pre-release build lives in the private <code>Faa-Pre-Python</code> repository. The stable
+          3.15.3 module on <code>main</code> is not touched by this process.
+        </p>
+
+        <h3>Prerequisites</h3>
+        <ul>
+          <li>Python 3.10+ on the PC (Windows, Linux, or macOS).</li>
+          <li><strong>Android NDK r28c</strong> (or NDK 27.3.13750724, used by the official CPython build).</li>
+          <li>Internet access to download the official python.org artifacts.</li>
+          <li>About 5 GB of disk for the NDK and extraction.</li>
+        </ul>
+
+        <h3>Official artifacts and checksums</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Artifact</th><th>URL</th><th>SHA256</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Android AArch64</td>
+                <td><code>python-3.16.0a2-aarch64-linux-android.tar.gz</code></td>
+                <td><code>0fc42a613faf26d92de651dc8e963be10a65ff9c3ae81f64bab91a1069b90848</code></td>
+              </tr>
+              <tr>
+                <td>CPython source</td>
+                <td><code>Python-3.16.0a2.tar.xz</code></td>
+                <td><code>5fb6a0b8b7a70af2ee1386edcfb832e9636a5331b2bf0376a06cac33c43aa0d0</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <code>scripts/build.py</code> refuses to continue if a checksum does not match.
+        </p>
+
+        <h3>Build steps</h3>
+        <pre data-lang="sh"><code>git clone https://github.com/FaaRamadhann/Faa-Pre-Python.git
+cd Faa-Pre-Python
+
+# Windows (PowerShell)
+python scripts/build.py --ndk D:\path\to\android-ndk-r28c --pack --verify
+
+# Linux / macOS
+python3 scripts/build.py --ndk /path/to/android-ndk-r28c --pack --verify</code></pre>
+
+        <p>Build output:</p>
+        <pre data-lang="text"><code>system/bin/python3.16
+system/lib64/...
+faaprpythn-3.16.0a2-arm64-Magisk.zip</code></pre>
+
+        <p>Clean rebuild, or pack without rebuilding:</p>
+        <pre data-lang="sh"><code># Remove the old staging tree and rebuild
+python scripts/build.py --force --ndk /path/to/android-ndk --pack --verify
+
+# Repack without rebuilding
+python zip.py</code></pre>
+
+        <h3>Why a separate launcher?</h3>
+        <p>
+          The official python.org Android package provides <code>libpython3.16.so</code> and
+          the standard library, but no <code>python3</code> executable. The launcher is built
+          from the official <code>Programs/python.c</code> inside the CPython 3.16.0a2
+          tarball:
+        </p>
+        <pre data-lang="c"><code>#include "Python.h"
+
+int
+main(int argc, char **argv)
+{
+    return Py_BytesMain(argc, argv);
+}</code></pre>
+        <p>
+          Compilation uses NDK API 24, PIE, and
+          <code>-Wl,-z,max-page-size=16384</code> for Android 15+ devices with 16 KB pages.
+        </p>
+      </section>
+
+      <section id="verify">
+        <h2>Verification</h2>
+        <p>
+          There are two layers: a static audit on the PC and runtime checks on the device.
+        </p>
+
+        <h3>Static checks</h3>
+        <pre data-lang="sh"><code>python scripts/verify.py</code></pre>
+        <p>
+          The script checks metadata, required files, official artifact checksums, shell and
+          Python syntax, AArch64 ELF headers, ZIP contents and permissions, and the presence
+          of the conflict-detection logic.
+        </p>
+
+        <h3>Runtime checks</h3>
+        <pre data-lang="sh"><code>py --version
+py -c "import sys; print(sys.version)"
+py -c "import sysconfig; print(sysconfig.get_platform())"
+py -c "import ssl, sqlite3, ctypes, bz2, lzma, zlib; print('Core modules OK')"
+pip --version</code></pre>
+
+        <p>Also confirm:</p>
+        <ul>
+          <li><code>py</code>, <code>py3</code>, <code>python</code>, and <code>python3</code> work from a non-root shell.</li>
+          <li><code>pip install requests</code> succeeds without root.</li>
+          <li><code>pip uninstall requests</code> succeeds.</li>
+          <li>The installer refuses to install while another Python module is active.</li>
+          <li>The module can be uninstalled and, after a reboot, the commands return to their original state.</li>
+        </ul>
+
+        <aside class="note warn">
+          <p>Runtime testing requires a connected Android AArch64 device or emulator. Without
+          one, the build can only be verified statically: file layout, ELF, checksums, and
+          syntax.</p>
+        </aside>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
+            <tbody>
+              <tr><td>Installation aborts with a conflict</td><td>Uninstall the Python module named by the installer, reboot, then try again.</td></tr>
+              <tr><td><code>python3: inaccessible or not found</code></td><td>Make sure the installed ZIP is <code>faaprpythn-3.16.0a2-arm64-Magisk.zip</code> and the device has rebooted.</td></tr>
+              <tr><td><code>py</code>/<code>python</code> is missing</td><td>Check that the module is active in Magisk/KernelSU/APatch, then reboot again.</td></tr>
+              <tr><td><code>pip: command not found</code></td><td>Run <code>python3 -m ensurepip --default-pip</code>, then check <code>pip --version</code>.</td></tr>
+              <tr><td><code>pip install</code> fails with permissions</td><td>Use this module's pip (not Termux's) and make sure <code>/data/local/tmp/faaprpythn/user</code> is writable. Run from a non-root shell.</td></tr>
+              <tr><td>Script not on <code>PATH</code> warning</td><td>Add <code>export PATH="/data/local/tmp/faaprpythn/user/bin:$PATH"</code>.</td></tr>
+              <tr><td><code>ImportError: libssl_python.so</code></td><td>Make sure <code>/system/lib64/libssl_python.so</code> and <code>libcrypto_python.so</code> exist; reinstall the module.</td></tr>
+              <tr><td>Third-party extension fails to load</td><td>3.16 is still alpha. Binary wheels for 3.16 may not exist yet; use pure Python or rebuild the extension.</td></tr>
+              <tr><td>Unsupported architecture</td><td>The module is arm64-v8a only. x86_64 devices need a rebuild.</td></tr>
+              <tr><td>Old commands remain after uninstall</td><td>Reboot so the module mount is released.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Quick diagnostics</h3>
+        <pre data-lang="sh"><code># Where are the commands?
+command -v python3
+command -v pip
+
+# Can the binary run?
+/system/bin/python3.16 -V
+
+# Check required libraries
+ls -l /system/lib64/libpython3.16.so
+ls -l /system/lib64/lib/python3.16/lib-dynload/
+
+# Check the installed module
+ls -l /data/adb/modules/faaprpythn</code></pre>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+
+        <details class="faq">
+          <summary>Can this pre-release be installed alongside the stable version?</summary>
+          <div class="a"><p>No. Both provide the same commands in <code>/system/bin</code>. The installer detects the conflict and aborts. Pick one.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Is 3.16.0a2 safe for production?</summary>
+          <div class="a"><p>No. This is an alpha build. The ABI and standard library may change before 3.16.0 final. Use the stable 3.15.3 module for daily work.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>How do I go back to stable?</summary>
+          <div class="a"><p>Uninstall Faa Pre Python3, reboot, then install Faa Python3 3.15.3. Packages in <code>/data/local/tmp/faaprpythn</code> are not removed automatically; clean them up manually if needed.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Are the commands the same as stable?</summary>
+          <div class="a"><p>Yes: <code>py</code>, <code>py3</code>, <code>python</code>, <code>python3</code>, <code>pip</code>, and <code>pip3</code>. The difference is that they run the <code>python3.16</code> interpreter.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Where are pip packages stored?</summary>
+          <div class="a"><p>In <code>/data/local/tmp/faaprpythn/user/lib/python3.16/site-packages</code>, separate from the stable module's user site.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Why a different module ID?</summary>
+          <div class="a"><p><code>faaprpythn</code> lets the pre-release be recognized as a separate module from <code>faapythn</code>. It also makes conflict detection and uninstalling unambiguous.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Does the module support Android 15 and 16 KB pages?</summary>
+          <div class="a"><p>Yes. The launcher is compiled with <code>-Wl,-z,max-page-size=16384</code> and API 24.</p></div>
+        </details>
+
+        <details class="faq">
+          <summary>Is it safe to uninstall?</summary>
+          <div class="a"><p>Yes. Remove the module from the root manager and reboot. Files under <code>/system</code> return to their original state.</p></div>
+        </details>
+      </section>
+
+      <section id="license">
+        <h2>License &amp; credits</h2>
+        <p>
+          This project is licensed under the <strong>GNU General Public License v3.0 (GPL-3.0)</strong>.
+          The full text is available in
+          <a href="https://github.com/FaaRamadhann/Faa-Pre-Python/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.
+        </p>
+        <p>
+          This is an independent fork of
+          <a href="https://github.com/FaaRamadhann/Magisk-Python" target="_blank" rel="noopener">Magisk-Python</a>
+          (MIT, © 2026 Faa Ramadhan). The original MIT notice is preserved in
+          <code>LICENSES/MIT-Magisk-Python.txt</code>. Third-party components and their
+          attribution are described in
+          <a href="https://github.com/FaaRamadhann/Faa-Pre-Python/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a>.
+        </p>
+
+        <h3>Credits</h3>
+        <ul>
+          <li><a href="https://github.com/python/cpython" target="_blank" rel="noopener">CPython</a> — Python Software Foundation.</li>
+          <li><a href="https://www.python.org/downloads/android/" target="_blank" rel="noopener">python.org Android builds</a> — official AArch64 packages.</li>
+          <li><a href="https://github.com/Mrakorez/py2droid" target="_blank" rel="noopener">Py2Droid</a> — early Android Python build project (MIT).</li>
+          <li><a href="https://github.com/topjohnwu/Magisk" target="_blank" rel="noopener">Magisk</a>, <a href="https://github.com/tiann/KernelSU" target="_blank" rel="noopener">KernelSU</a>, <a href="https://github.com/apatch/apatch" target="_blank" rel="noopener">APatch</a>.</li>
+          <li><a href="https://www.openssl.org/" target="_blank" rel="noopener">OpenSSL</a> and <a href="https://www.sqlite.org/" target="_blank" rel="noopener">SQLite</a>.</li>
+        </ul>
+
+        <div class="card-grid">
+          <a class="card" href="/en">
+            <span class="t">Back to stable</span>
+            <span class="d">Faa Python3 3.15.3 documentation for everyday use.</span>
+            <span class="arrow">Open stable docs →</span>
+          </a>
+          <a class="card" href="https://github.com/FaaRamadhann/Faa-Pre-Python" target="_blank" rel="noopener">
+            <span class="t">Pre-release branch</span>
+            <span class="d">Source code, build scripts, and the 3.16.0a2 changelog.</span>
+            <span class="arrow">Open branch →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© 2026 Faa Ramadhan · Faa Pre Python3 3.16.0a2 · GPL-3.0</span>
+      <nav class="links" aria-label="Footer links">
+        <a href="/en">Stable 3.15.3</a>
+        <a href="/pre/en">Pre-release 3.16.0a2</a>
+        <a href="https://github.com/FaaRamadhann/Faa-Python" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/FaaRamadhann/Faa-Python/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
+
+  <script src="/assets/app.js?v=20261215" defer></script>
+</body>
+</html>
